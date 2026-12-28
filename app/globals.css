@@ -497,7 +497,7 @@ footer{padding-bottom:3.5rem}
   .action-phone .phone-screen{border-radius:1.7rem}
   .action-phone .island{display:none}
   .action-phone .phone-screen img{object-position:top center}
-  .bubble{top:11%;max-width:8.9rem;padding:.68rem .78rem;font-size:.87rem;line-height:1.28;gap:.5rem;background:rgba(9,13,10,.84);border-color:color-mix(in srgb,var(--accent,var(--lime)) 55%,rgba(255,255,255,.34))}
+  .bubble{top:11%;max-width:9.3rem;overflow-wrap:anywhere;padding:.68rem .78rem;font-size:.87rem;line-height:1.28;gap:.5rem;background:rgba(9,13,10,.84);border-color:color-mix(in srgb,var(--accent,var(--lime)) 55%,rgba(255,255,255,.34))}
   .bubble.left{left:-2.9rem}
   .bubble.right{right:-2.9rem}
   .bubble-tick{width:1.35rem;height:1.35rem;font-size:.8rem}
