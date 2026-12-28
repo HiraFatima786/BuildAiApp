@@ -465,3 +465,42 @@ footer{padding-bottom:3.5rem}
   .guide-checks li{font-size:.98rem;padding:.62rem 1rem;gap:.45rem}
   .guide-checks li::before{width:1.35rem;height:1.35rem;font-size:.8rem}
 }
+
+/* ===== mobile pixel/layout fix: hero + apps-in-action (<=640px only, desktop untouched) ===== */
+@media(max-width:640px){
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  /* hero */
+  .hero{padding:2rem .65rem 2.2rem}
+  .pill{font-size:.88rem;padding:.5rem 1.2rem}
+  .hero h1{font-size:41px;line-height:1.08;margin-top:1.25rem}
+  .subtext{font-size:17.5px;line-height:1.5;margin-top:1.05rem;max-width:20.5rem}
+  .hero-ticks{gap:.55rem;max-width:22.8rem;margin-top:1.55rem;font-size:.83rem;letter-spacing:-.015em}
+  .hero-ticks li{height:2.5rem;padding:.5rem .45rem;gap:.4rem}
+  .hero-ticks li::before{width:1.12rem;height:1.12rem;font-size:.7rem}
+  .phones{margin-top:1.9rem}
+  .phones .phone{animation:none;transform:translateZ(0);backface-visibility:hidden}
+  .phones .island{display:none}
+  .phone-center{width:min(162px,41.5vw);z-index:3}
+  .phone-left,.phone-right{width:min(112px,28.7vw);margin-bottom:1.15rem}
+  .phone-left{margin-right:-11px;transform:rotateY(5deg) rotateZ(-2.5deg)}
+  .phone-right{margin-left:-11px;transform:rotateY(-5deg) rotateZ(2.5deg)}
+  .phone-screen img{image-rendering:auto}
+  /* apps in action */
+  .section.action{padding:3.6rem 1rem 0;overflow:hidden}
+  .action .eyebrow{font-size:.8rem;letter-spacing:.2em}
+  .action h2{font-size:34px;line-height:1.14;margin-top:.85rem}
+  .action .lead{font-size:16.5px;line-height:1.5;max-width:20rem;margin-top:1rem}
+  .action-tabs{gap:.5rem;max-width:22rem;margin-top:1.55rem}
+  .action-tabs button{min-height:44px;padding:.68rem .35rem;font-size:.95rem}
+  .action-grid{margin-top:1.7rem}
+  .action-phone{width:min(266px,68.5vw);padding:7px;border-radius:2rem;animation:none;transform:translateZ(0);backface-visibility:hidden}
+  .action-phone .phone-screen{border-radius:1.7rem}
+  .action-phone .island{display:none}
+  .action-phone .phone-screen img{object-position:top center}
+  .bubble{top:11%;max-width:8.9rem;padding:.68rem .78rem;font-size:.87rem;line-height:1.28;gap:.5rem;background:rgba(9,13,10,.84);border-color:rgba(255,255,255,.34)}
+  .bubble.left{left:-2.9rem}
+  .bubble.right{right:-2.9rem}
+  .bubble-tick{width:1.35rem;height:1.35rem;font-size:.8rem}
+  .action-dots{margin-top:.95rem}
+  .action-caption{margin-top:.95rem;font-size:.99rem;line-height:1.45;padding:0 .4rem}
+}
