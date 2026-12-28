@@ -22,7 +22,6 @@ export default function Home() {
         <nav aria-label="Page">
           <a href="#apps">Apps</a><a href="#library">Library</a><a href="#guides">Guides</a>
         </nav>
-        <a className="nav-cta" href="#apps">Get Guide</a>
       </header>
 
       {/* HERO */}
@@ -38,7 +37,6 @@ export default function Home() {
           I built these AI apps with <strong className="lime">no coding</strong> and no external
           apps. All in <strong className="lime">one place</strong>.
         </p>
-        <a className="cta hero-cta" href="#apps">Get the Full Guide <span aria-hidden="true">→</span></a>
         <ul className="hero-ticks" aria-label="What you get">
           <li>AI Apps</li>
           <li>Complete Video Guide</li>
