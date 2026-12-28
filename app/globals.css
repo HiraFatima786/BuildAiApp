@@ -545,3 +545,38 @@ footer{padding-bottom:3.5rem}
   .action-phone .phone-screen img{transform:none}
   .phones .phone-screen img{transform:none}
 }
+
+/* ===== mobile hero fan fix (<=640px only, desktop untouched) =====
+   Center Finance phone unchanged. Side phones bigger, lifted so their tops
+   sit near the center phone's upper area, turned inward in 3D behind the
+   center phone like a fan. Specificity must beat `.phones .phone`
+   (transform:translateZ(0)) which was cancelling the side transforms. */
+@media(max-width:640px){
+  .phones{perspective:900px}
+  .phones .phone-left,.phones .phone-right{
+    width:min(122px,31.3vw);
+    margin-bottom:1.85rem;
+    padding:7px;
+    border-radius:1.85rem;
+    background:linear-gradient(160deg,#2b2e2c,#0a0a0b 55%);
+    border:1px solid #3d413e;
+    animation:none;
+  }
+  .phones .phone-left .phone-screen,.phones .phone-right .phone-screen{border-radius:1.55rem}
+  .phones .phone-left{
+    margin-right:-21px;
+    transform:rotateY(13deg) rotateZ(-5deg);
+    transform-origin:82% 92%;
+    box-shadow:-18px 34px 60px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset 1px 0 0 rgba(255,255,255,.14);
+  }
+  .phones .phone-right{
+    margin-left:-21px;
+    transform:rotateY(-13deg) rotateZ(5deg);
+    transform-origin:18% 92%;
+    box-shadow:18px 34px 60px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset -1px 0 0 rgba(255,255,255,.14);
+  }
+  /* hires screens (1080px) instead of the older 900px carousel exports */
+  .phones .phone-left .phone-screen img{content:url(/action/study-1.webp)}
+  .phones .phone-center .phone-screen img{content:url(/action/finance-1.webp)}
+  .phones .phone-right .phone-screen img{content:url(/action/habit-1.webp)}
+}
