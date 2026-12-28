@@ -45,9 +45,9 @@ export default function Home() {
           <li>Create Your Own Apps From Scratch</li>
         </ul>
         <div className="phones" role="img" aria-label="AI Study Planner, AI Finance Tracker and AI Habit Tracker phones">
-          <Phone src="/screens/study.png" alt="" className="phone-left" />
-          <Phone src="/screens/finance.png" alt="" className="phone-center" />
-          <Phone src="/screens/habit.png" alt="" className="phone-right" />
+          <Phone src="/action/study-1.webp" alt="" className="phone-left" />
+          <Phone src="/action/finance-1.webp" alt="" className="phone-center" />
+          <Phone src="/action/habit-1.webp" alt="" className="phone-right" />
         </div>
       </section>
 
