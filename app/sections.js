@@ -1,0 +1,169 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+export const APPS = [
+  { id:"finance", name:"AI Finance Tracker", short:"Finance", color:"#a3e635", heading:"Track every dollar, effortlessly.", features:["Balance dashboard","AI expense tracking by typing","Budget calendar + overspend warnings","Subscription tracker","Savings goals with AI plan","AI money coach + daily brief"] },
+  { id:"study", name:"AI Study Planner", short:"Study", color:"#fb923c", heading:"Your exam prep, planned by AI.", features:["AI recommendation for today","AI exam revision plan","Smart assignment priority","AI flashcards + quizzes","Focus timer + streaks","Progress + AI study coach"] },
+  { id:"habit", name:"AI Habit Tracker", short:"Habit", color:"#38bdf8", heading:"Build habits that actually stick.", features:["Colorful tile streaks","AI plan from your goal","26-week habit grid","AI daily brief + streak rescue","AI habit coach","Stats + AI weekly review"] },
+  { id:"daily", name:"AI Daily Planner", short:"Daily", color:"#c084fc", heading:"Your whole day, built by AI.", features:["Visual day timeline","AI day builder from brain dump","Smart inbox suggestions","Focus timer","AI replans missed tasks","Week stats + AI review"] },
+  { id:"content", name:"AI Content Planner", short:"Content", color:"#f472b6", heading:"A week of content, planned for you.", features:["AI plans your content week","AI idea bank","Scripts, captions + hashtags","Idea to Post status board","Attract / Trust / Sell strategy","Month view + AI growth coach"] },
+  { id:"post", name:"Social Media Post Manager", short:"Posts", color:"#facc15", heading:"Posts written and designed by AI.", features:["Niche setup for your brand","AI writes full posts","AI generates post images","Content calendar","Trend radar","Growth stats + AI coach"] },
+];
+
+function useCycle(count, ms, paused) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setI(v => (v + 1) % count), ms);
+    return () => clearInterval(t);
+  }, [count, ms, paused]);
+  return [i, setI];
+}
+
+export function ActionSection() {
+  const [appIdx, setAppIdx] = useState(0);
+  const [screen, setScreen] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const app = APPS[appIdx];
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => {
+      setScreen(s => {
+        if (s >= 5) { setAppIdx(a => (a + 1) % APPS.length); return 0; }
+        return s + 1;
+      });
+    }, 1600);
+    return () => clearInterval(t);
+  }, [paused]);
+  const pick = i => { setAppIdx(i); setScreen(0); };
+  return (
+    <section className="section action" id="apps" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <p className="eyebrow">See them in action</p>
+      <h2>I created these AI apps <em>for free, in minutes.</em><br /><em>You can too.</em></h2>
+      <p className="lead">No coding. Just <em>simple steps</em>, ready in a few minutes, and yours to <em>use forever</em>.</p>
+      <div className="action-tabs" role="tablist" aria-label="Apps">
+        {APPS.map((a,i) => <button key={a.id} role="tab" aria-selected={i===appIdx} className={i===appIdx?"on":""} onClick={() => pick(i)}>{a.short}</button>)}
+      </div>
+      <div className="action-grid">
+        <div className="action-list">
+          {APPS.map((a,i) => (
+            <button key={a.id} className={i===appIdx?"on":""} onClick={() => pick(i)} style={{"--accent":a.color}}>
+              <strong>{a.name}</strong><span>{a.heading}</span>
+            </button>
+          ))}
+        </div>
+        <div className="action-phone-wrap">
+          <div className="phone action-phone" style={{"--accent":app.color}}>
+            <span className="phone-btn btn-a"/><span className="phone-btn btn-b"/><span className="phone-btn btn-c"/>
+            <div className="phone-screen">
+              <span className="island"/>
+              {app.features.map((f,i) => (
+                <img key={app.id+i} src={`/action/${app.id}-${i+1}.webp`} alt={i===screen?`${app.name} — ${f}`:""} className={i===screen?"show":""} loading={i===0?"eager":"lazy"} />
+              ))}
+            </div>
+          </div>
+          <div key={app.id+screen} className={`bubble ${screen%2? "right":"left"}`}>
+            <span className="bubble-tick">✓</span>{app.features[screen]}
+          </div>
+          <div className="action-dots">{app.features.map((f,i)=><span key={i} className={i===screen?"on":""}/>)}</div>
+        </div>
+        <div className="action-features" style={{"--accent":app.color}}>
+          <p className="action-appname">{app.name}</p>
+          <h3>{app.heading}</h3>
+          <ul>{app.features.map((f,i)=><li key={f} className={i===screen?"on":""}>{f}</li>)}</ul>
+        </div>
+      </div>
+      <p className="action-caption"><strong>{app.name}</strong> — {app.heading}</p>
+    </section>
+  );
+}
+
+const COMING = [
+  ["Interview Prep with AI","Practice answers with AI feedback","#38bdf8","◐"],
+  ["AI Fitness Coach","Workouts and progress, coached by AI","#a3e635","♥"],
+  ["AI Meal Planner","Weekly meals planned around you","#fb923c","✿"],
+  ["AI Travel Planner","Trips planned day by day with AI","#22d3ee","✈"],
+  ["AI Goal Tracker","Big goals broken into daily steps","#c084fc","◎"],
+  ["AI Wedding Planner","Plan your big day with AI","#f472b6","∞"],
+];
+
+export function LibrarySection() {
+  return (
+    <section className="section library" id="library">
+      <p className="eyebrow">One place for everything</p>
+      <h2>All your apps. <em>One library.</em></h2>
+      <p className="lead">No downloads, no separate subscriptions. Everything you build lives in one place, and new apps keep coming.</p>
+      <div className="library-grid">
+        <div className="library-phones">
+          <div className="phone lib-finance"><div className="phone-screen"><span className="island"/><img src="/action/finance-1.webp" alt="AI Finance Tracker" loading="lazy"/></div></div>
+          <div className="phone lib-main">
+            <span className="phone-btn btn-a"/><span className="phone-btn btn-b"/>
+            <div className="phone-screen lib-screen">
+              <span className="island"/>
+              <div className="lib-head"><strong>My Library</strong><span>6 apps ready to build today</span></div>
+              {APPS.map(a => (
+                <div className="lib-row" key={a.id}>
+                  <img src={`/action/${a.id}-1.webp`} alt="" loading="lazy"/>
+                  <div><strong>{a.name}</strong><span>{a.heading}</span></div>
+                  <i style={{background:a.color}}>›</i>
+                </div>
+              ))}
+              <div className="lib-foot">✦ New apps keep coming</div>
+            </div>
+          </div>
+        </div>
+        <div className="coming">
+          <p className="coming-label">Coming soon</p>
+          <div className="coming-grid">
+            {COMING.map(([name,line,color,icon]) => (
+              <div className="coming-card" key={name}>
+                <span className="coming-icon" style={{color,background:color+"22"}}>{icon}</span>
+                <strong>{name}</strong><span>{line}</span>
+              </div>
+            ))}
+          </div>
+          <p className="coming-more">+ Many more apps coming soon</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const GUIDES = [
+  ["ai-habit-tracker","AI Habit Tracker"],
+  ["ai-daily-planner","AI Daily Planner"],
+  ["social-media-post-manager","Social Media Post Manager"],
+  ["ai-content-planner","AI Content Planner"],
+  ["ai-study-planner","AI Study Planner"],
+  ["ai-finance-tracker","AI Finance Tracker"],
+];
+
+export function GuidesSection() {
+  const [idx, setIdx] = useCycle(GUIDES.length, 3200, false);
+  const [guide, name] = GUIDES[idx];
+  return (
+    <section className="section guides" id="guides">
+      <p className="eyebrow">Complete PDF + video guides</p>
+      <h2>Inside the <em>Guides</em></h2>
+      <p className="lead">Complete <em>PDF and video guides</em> that teach you to create your AI app <em>in minutes</em>, with <em>simple steps</em>.</p>
+      <div className="covers-arc">
+        {GUIDES.map(([g,n],i) => (
+          <button key={g} onClick={() => setIdx(i)} className={i===idx?"on":""} style={{"--r":`${[-9,-5,-1.5,1.5,5,9][i]}deg`,"--y":`${[52,28,8,8,28,52][i]}px`}} aria-label={n}>
+            <img src={`/covers/cover-${g}-01.png`} alt={`${n} PDF guide cover`} />
+          </button>
+        ))}
+      </div>
+      <div className="laptop">
+        <div className="laptop-screen">
+          <div key={guide} className="guide-scroll">
+            <img src={`/guides/${guide}.webp`} alt={`${name} guide pages`} />
+          </div>
+        </div>
+        <div className="laptop-base"><span/></div>
+      </div>
+      <ul className="guide-checks">
+        <li>PDF Guides</li><li>Video Tutorials</li><li>Ready-Made Prompts</li><li>AI Apps</li>
+      </ul>
+    </section>
+  );
+}
