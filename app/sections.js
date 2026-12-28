@@ -42,7 +42,7 @@ export function ActionSection() {
       <h2>I created these AI apps <em>for free, in minutes.</em><br /><em>You can too.</em></h2>
       <p className="lead">No coding. Just <em>simple steps</em>, ready in a few minutes, and yours to <em>use forever</em>.</p>
       <div className="action-tabs" role="tablist" aria-label="Apps">
-        {APPS.map((a,i) => <button key={a.id} role="tab" aria-selected={i===appIdx} className={i===appIdx?"on":""} onClick={() => pick(i)}>{a.short}</button>)}
+        {APPS.map((a,i) => <button key={a.id} role="tab" aria-selected={i===appIdx} className={i===appIdx?"on":""} onClick={() => pick(i)} style={{"--accent":a.color}}>{a.short}</button>)}
       </div>
       <div className="action-grid">
         <div className="action-list">
@@ -62,10 +62,10 @@ export function ActionSection() {
               ))}
             </div>
           </div>
-          <div key={app.id+screen} className={`bubble ${screen%2? "right":"left"}`}>
+          <div key={app.id+screen} className={`bubble ${screen%2? "right":"left"}`} style={{"--accent":app.color}}>
             <span className="bubble-tick">✓</span>{app.features[screen]}
           </div>
-          <div className="action-dots">{app.features.map((f,i)=><span key={i} className={i===screen?"on":""}/>)}</div>
+          <div className="action-dots" style={{"--accent":app.color}}>{app.features.map((f,i)=><span key={i} className={i===screen?"on":""}/>)}</div>
         </div>
         <div className="action-features" style={{"--accent":app.color}}>
           <p className="action-appname">{app.name}</p>
