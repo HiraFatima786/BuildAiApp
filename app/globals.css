@@ -504,3 +504,36 @@ footer{padding-bottom:3.5rem}
   .action-dots{margin-top:.95rem}
   .action-caption{margin-top:.95rem;font-size:.99rem;line-height:1.45;padding:0 .4rem}
 }
+
+/* ===== mobile second-section fix v2 (<=640px only, desktop untouched) =====
+   Compact heading/tabs, proper phone bezel, small transparent-glass bubble
+   parked on the phone's edge (phone shifts away from the bubble side). */
+@media(max-width:640px){
+  .section.action{padding:2.7rem .8rem 0}
+  .action .eyebrow{font-size:.74rem;letter-spacing:.24em}
+  .action h2{font-size:30px;line-height:1.16;margin-top:.65rem}
+  .action .lead{font-size:15.5px;line-height:1.45;max-width:19.5rem;margin-top:.7rem}
+  .action-tabs{gap:.45rem;max-width:20.5rem;margin-top:1.15rem}
+  .action-tabs button{min-height:38px;padding:.5rem .3rem;font-size:.9rem}
+  .action-grid{margin-top:1.2rem}
+  .action-phone-wrap{width:min(248px,63.5vw)}
+  .action-phone{width:100%;padding:10px;border-radius:2.45rem;background:linear-gradient(160deg,#2b2e2c,#0a0a0b 55%);border:1px solid #3d413e;box-shadow:0 34px 70px rgba(0,0,0,.8),inset 0 0 0 2px #171918,inset 0 1px 0 rgba(255,255,255,.18);transition:transform .5s cubic-bezier(.3,1.2,.4,1)}
+  .action-phone .phone-screen{border-radius:1.95rem}
+  .action-phone .phone-btn{width:3.5px;background:#434744}
+  .action-phone-wrap:has(.bubble.left) .action-phone{transform:translateX(18px)}
+  .action-phone-wrap:has(.bubble.right) .action-phone{transform:translateX(-18px)}
+  .bubble{top:37%;width:124px;max-width:124px;padding:.55rem .65rem;gap:.45rem;border-radius:1rem;font-size:13px;font-weight:800;line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:none;background:rgba(10,14,12,.36);border:1px solid color-mix(in srgb,var(--accent,var(--lime)) 70%,rgba(255,255,255,.25));backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35);box-shadow:0 14px 34px rgba(0,0,0,.45);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .bubble.left{left:-68px}
+  .bubble.right{right:-68px}
+  .bubble-tick{width:1.25rem;height:1.25rem;font-size:.72rem}
+  .bubble-text{min-width:0}
+  .action-dots{margin-top:.85rem}
+  .action-caption{margin-top:.8rem;font-size:.95rem}
+}
+@media(max-width:370px){
+  .bubble{width:116px;max-width:116px;font-size:12.5px}
+  .bubble.left{left:-60px}
+  .bubble.right{right:-60px}
+  .action-phone-wrap:has(.bubble.left) .action-phone{transform:translateX(15px)}
+  .action-phone-wrap:has(.bubble.right) .action-phone{transform:translateX(-15px)}
+}

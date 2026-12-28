@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 
 export const APPS = [
-  { id:"finance", name:"AI Finance Tracker", short:"Finance", color:"#a3e635", heading:"Track every dollar, effortlessly.", features:["Balance dashboard","AI expense tracking by typing","Budget calendar + overspend warnings","Subscription tracker","Savings goals with AI plan","AI money coach + daily brief"] },
-  { id:"study", name:"AI Study Planner", short:"Study", color:"#fb923c", heading:"Your exam prep, planned by AI.", features:["AI recommendation for today","AI exam revision plan","Smart assignment priority","AI flashcards + quizzes","Focus timer + streaks","Progress + AI study coach"] },
-  { id:"habit", name:"AI Habit Tracker", short:"Habit", color:"#38bdf8", heading:"Build habits that actually stick.", features:["Colorful tile streaks","AI plan from your goal","26-week habit grid","AI daily brief + streak rescue","AI habit coach","Stats + AI weekly review"] },
-  { id:"daily", name:"AI Daily Planner", short:"Daily", color:"#c084fc", heading:"Your whole day, built by AI.", features:["Visual day timeline","AI day builder from brain dump","Smart inbox suggestions","Focus timer","AI replans missed tasks","Week stats + AI review"] },
-  { id:"content", name:"AI Content Planner", short:"Content", color:"#f472b6", heading:"A week of content, planned for you.", features:["AI plans your content week","AI idea bank","Scripts, captions + hashtags","Idea to Post status board","Attract / Trust / Sell strategy","Month view + AI growth coach"] },
-  { id:"post", name:"Social Media Post Manager", short:"Posts", color:"#facc15", heading:"Posts written and designed by AI.", features:["Niche setup for your brand","AI writes full posts","AI generates post images","Content calendar","Trend radar","Growth stats + AI coach"] },
+  { id:"finance", name:"AI Finance Tracker", short:"Finance", color:"#a3e635", heading:"Track every dollar, effortlessly.", features:["Balance dashboard","AI expense tracking by typing","Budget calendar + overspend warnings","Subscription tracker","Savings goals with AI plan","AI money coach + daily brief"], bubble:["Balance dashboard","Type it, AI tracks it","Budget + warnings","Subscription tracker","Savings goals + AI","AI money coach"] },
+  { id:"study", name:"AI Study Planner", short:"Study", color:"#fb923c", heading:"Your exam prep, planned by AI.", features:["AI recommendation for today","AI exam revision plan","Smart assignment priority","AI flashcards + quizzes","Focus timer + streaks","Progress + AI study coach"], bubble:["Today's AI pick","AI revision plan","Smart priorities","Flashcards + quizzes","Focus timer + streaks","Progress + AI coach"] },
+  { id:"habit", name:"AI Habit Tracker", short:"Habit", color:"#38bdf8", heading:"Build habits that actually stick.", features:["Colorful tile streaks","AI plan from your goal","26-week habit grid","AI daily brief + streak rescue","AI habit coach","Stats + AI weekly review"], bubble:["Tile streaks","AI plan from goal","26-week grid","Daily brief + rescue","AI habit coach","Stats + weekly review"] },
+  { id:"daily", name:"AI Daily Planner", short:"Daily", color:"#c084fc", heading:"Your whole day, built by AI.", features:["Visual day timeline","AI day builder from brain dump","Smart inbox suggestions","Focus timer","AI replans missed tasks","Week stats + AI review"], bubble:["Day timeline","AI builds your day","Smart inbox","Focus timer","AI replans tasks","Week stats + review"] },
+  { id:"content", name:"AI Content Planner", short:"Content", color:"#f472b6", heading:"A week of content, planned for you.", features:["AI plans your content week","AI idea bank","Scripts, captions + hashtags","Idea to Post status board","Attract / Trust / Sell strategy","Month view + AI growth coach"], bubble:["AI plans your week","AI idea bank","Scripts + captions","Idea to Post board","Attract-Trust-Sell","Month + AI coach"] },
+  { id:"post", name:"Social Media Post Manager", short:"Posts", color:"#facc15", heading:"Posts written and designed by AI.", features:["Niche setup for your brand","AI writes full posts","AI generates post images","Content calendar","Trend radar","Growth stats + AI coach"], bubble:["Niche setup","AI writes posts","AI post images","Content calendar","Trend radar","Stats + AI coach"] },
 ];
 
 function useCycle(count, ms, paused) {
@@ -63,7 +63,7 @@ export function ActionSection() {
             </div>
           </div>
           <div key={app.id+screen} className={`bubble ${screen%2? "right":"left"}`} style={{"--accent":app.color}}>
-            <span className="bubble-tick">✓</span>{app.features[screen]}
+            <span className="bubble-tick">✓</span><span className="bubble-text">{app.bubble[screen]}</span>
           </div>
           <div className="action-dots" style={{"--accent":app.color}}>{app.features.map((f,i)=><span key={i} className={i===screen?"on":""}/>)}</div>
         </div>
