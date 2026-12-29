@@ -139,30 +139,37 @@ const GUIDES = [
 ];
 
 export function GuidesSection() {
-  const [idx, setIdx] = useCycle(GUIDES.length, 3200, false);
-  const [guide, name] = GUIDES[idx];
+  const [paused, setPaused] = useState(false);
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setIdx(v => (v + 1) % GUIDES.length), 6500);
+    return () => clearInterval(t);
+  }, [paused, idx]);
+  const [, name] = GUIDES[idx];
   return (
     <section className="section guides" id="guides">
-      <p className="eyebrow">Complete PDF + video guides</p>
+      <p className="eyebrow">6 complete PDF + video guides</p>
       <h2>Inside the <em>Guides</em></h2>
-      <p className="lead">Complete <em>PDF and video guides</em> that teach you to create your AI app <em>in minutes</em>, with <em>simple steps</em>.</p>
-      <div className="covers-arc">
-        {GUIDES.map(([g,n],i) => (
-          <button key={g} onClick={() => setIdx(i)} className={i===idx?"on":""} style={{"--r":`${[-9,-5,-1.5,1.5,5,9][i]}deg`,"--y":`${[52,28,8,8,28,52][i]}px`}} aria-label={n}>
-            <img src={`/covers/cover-${g}-01.png`} alt={`${n} PDF guide cover`} />
-          </button>
-        ))}
-      </div>
-      <div className="laptop">
+      <p className="lead">Open a guide, <em>copy the prompt</em>, paste it — your AI app is ready <em>in minutes</em>. No coding, no guesswork.</p>
+      <p className="guide-name" key={name}>{name} guide · 12 pages</p>
+      <div className="laptop" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="laptop-screen">
-          <div key={guide} className="guide-scroll">
-            <img src={`/guides/${guide}.webp`} alt={`${name} guide pages`} />
+          <div className="guide-scroll">
+            {GUIDES.map(([g,n],i) => (
+              <img key={g} src={`/guides/${g}.webp`} alt={i===idx?`Build Your Own Free ${n} with AI — guide cover`:""} className={i===idx?"on":""} loading={i===0?"eager":"lazy"} />
+            ))}
           </div>
         </div>
         <div className="laptop-base"><span/></div>
       </div>
+      <div className="guide-dots" role="tablist" aria-label="Guides">
+        {GUIDES.map(([g,n],i) => (
+          <button key={g} role="tab" aria-selected={i===idx} aria-label={n} className={i===idx?"on":""} onClick={() => setIdx(i)} />
+        ))}
+      </div>
       <ul className="guide-checks">
-        <li>PDF Guides</li><li>Video Tutorials</li><li>Ready-Made Prompts</li><li>AI Apps</li>
+        <li>12 pages each</li><li>Copy-paste prompts</li><li>Fix prompts included</li><li>Video tutorials</li><li>Beginner friendly</li>
       </ul>
     </section>
   );
