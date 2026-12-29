@@ -1,4 +1,12 @@
+import { Nunito } from "next/font/google";
 import "./globals.css";
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-nunito",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Build Your Own AI Apps in 3 Simple Steps",
@@ -15,7 +23,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={nunito.variable}>{children}</body>
     </html>
   );
 }

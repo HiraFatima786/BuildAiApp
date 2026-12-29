@@ -997,7 +997,7 @@ main{overflow-x:clip}
   padding-bottom:clamp(5rem,9vw,7.5rem);
   background:radial-gradient(56rem 30rem at 50% 42%,rgba(163,230,53,.09),transparent 68%);
 }
-.pricing h2{max-width:64rem;margin-left:auto;margin-right:auto;font-size:clamp(2.35rem,4.7vw,4rem);text-wrap:balance}
+.pricing h2{max-width:56rem;margin-left:auto;margin-right:auto;font-size:clamp(1.85rem,3.1vw,2.7rem);line-height:1.18;text-wrap:balance}
 .pricing .lead{max-width:48rem}
 .pricing-card{
   position:relative;
@@ -1045,7 +1045,7 @@ main{overflow-x:clip}
 @media(max-width:900px){
   .pricing{padding:3.7rem 1rem 5rem}
   .pricing .eyebrow{font-size:.76rem;letter-spacing:.19em}
-  .pricing h2{font-size:2.08rem;line-height:1.16;margin-top:.95rem}
+  .pricing h2{font-size:1.62rem;line-height:1.22;margin-top:.9rem}
   .pricing .lead{font-size:1.05rem;margin-top:1.05rem}
   .pricing-card{grid-template-columns:minmax(0,1fr);gap:0;margin-top:2.9rem;padding:2.55rem 1.35rem 1.9rem;border-radius:1.65rem}
   .pricing-badge{font-size:.78rem;padding:.5rem 1.05rem}
@@ -1058,4 +1058,109 @@ main{overflow-x:clip}
   .pricing-button{margin-top:1.45rem;padding:1.02rem 1rem}
   .pricing-features{grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.8rem;padding:1.7rem .15rem 0;border-left:0;border-top:1px solid rgba(255,255,255,.13)}
   .pricing-features li{font-size:.99rem}
+}
+
+/* ===== HabitKit-inspired typography preview =====
+   Rounded friendly sans (Nunito), extra-bold headings, calm
+   18px/1.6 body copy, and small wide-tracked eyebrow labels.
+   The smaller pricing heading above is intentionally preserved. */
+body{
+  font-family:var(--font-nunito),Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:18px;
+  font-weight:400;
+  line-height:1.6;
+}
+button,input,select,textarea{font-family:inherit}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.nav nav{font-size:16px;font-weight:600}
+.nav-cta{font-size:16px;font-weight:800}
+.pill{font-size:15px;font-weight:700;letter-spacing:.02em}
+.hero h1{
+  font-size:72px;
+  line-height:1.05;
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+.subtext{
+  font-size:20px;
+  line-height:1.6;
+  font-weight:400;
+}
+.subtext strong{font-weight:800}
+.hero-ticks{font-size:16px;font-weight:700;line-height:1.35}
+.eyebrow,.coming-label,.action-appname,.carousel-app{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  line-height:1.4;
+}
+.section h2,.final h2,.guides h2,.action h2,.library h2{
+  font-size:48px;
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:-.022em;
+}
+.lead,.guides .lead,.action .lead,.library .lead{
+  font-size:18px;
+  line-height:1.6;
+  font-weight:400;
+  color:var(--muted);
+}
+.action-list button strong{font-size:17px;font-weight:800;line-height:1.3}
+.action-list button span{font-size:15px;line-height:1.45}
+.action-features h3,.carousel-copy h3{
+  font-size:32px;
+  line-height:1.18;
+  font-weight:800;
+  letter-spacing:-.018em;
+}
+.action-features li,.carousel-features li{
+  font-size:16px;
+  line-height:1.5;
+  font-weight:600;
+}
+.carousel-line,.action-caption{font-size:16px;line-height:1.6;font-weight:400}
+.coming-card strong{font-size:17px;font-weight:800;line-height:1.3}
+.coming-card span:last-child{font-size:15px;line-height:1.5}
+.coming-more{font-size:16px;font-weight:800}
+.lib-head strong{font-size:22px;font-weight:800}
+.lib-row strong{font-size:14px;font-weight:700}
+.lib-row span{font-size:12px}
+.pricing h2{
+  font-size:clamp(1.85rem,3.1vw,2.7rem);
+  line-height:1.18;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.pricing .lead{font-size:18px;line-height:1.6}
+.pricing-badge{font-size:14px;font-weight:800;letter-spacing:.06em}
+.pricing-price s{font-size:28px;font-weight:700}
+.pricing-price strong{font-size:72px;font-weight:800;letter-spacing:-.035em}
+.pricing-price span{font-size:16px;font-weight:800}
+.pricing-payment{font-size:16px;font-weight:700;line-height:1.5}
+.pricing-button{font-size:17px;font-weight:800}
+.pricing-checkout{font-size:15px;font-weight:600;line-height:1.5}
+.pricing-features li{font-size:16px;font-weight:600;line-height:1.5}
+@media(max-width:900px){
+  body{font-size:17px}
+  .section h2,.final h2,.guides h2,.action h2,.library h2{
+    font-size:36px;
+    line-height:1.14;
+  }
+  .lead,.guides .lead,.action .lead,.library .lead{font-size:17px;line-height:1.6}
+  .pricing h2{font-size:1.62rem;line-height:1.22}
+  .pricing .lead{font-size:17px}
+  .pricing-price strong{font-size:68px}
+  .pricing-features li{font-size:16px}
+}
+@media(max-width:640px){
+  .pill{font-size:14px}
+  .hero h1{font-size:42px;line-height:1.08;letter-spacing:-.022em}
+  .subtext{font-size:17px;line-height:1.6;font-weight:400}
+  .hero-ticks{font-size:13px;font-weight:700}
+  .eyebrow,.coming-label,.action-appname,.carousel-app{font-size:11px;letter-spacing:.17em}
+  .section h2,.final h2,.guides h2,.action h2,.library h2{font-size:34px;line-height:1.15}
+  .action-features h3,.carousel-copy h3{font-size:26px}
+  .bubble{font-size:14px;font-weight:700;line-height:1.35}
+  .pricing h2{font-size:1.62rem;line-height:1.22}
 }
