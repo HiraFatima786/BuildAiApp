@@ -552,9 +552,12 @@ footer{padding-bottom:3.5rem}
    center phone like a fan. Specificity must beat `.phones .phone`
    (transform:translateZ(0)) which was cancelling the side transforms. */
 @media(max-width:640px){
-  .phones{perspective:900px}
+  /* no perspective/rotateY on mobile: 3D turn resamples the screen image
+     and blurs its text. Fan look comes from rotateZ only, which keeps
+     the 1080px screens crisp like the center phone. */
+  .phones{perspective:none}
   .phones .phone-left,.phones .phone-right{
-    width:min(122px,31.3vw);
+    width:min(117px,30vw);
     margin-bottom:1.85rem;
     padding:7px;
     border-radius:1.85rem;
@@ -564,14 +567,14 @@ footer{padding-bottom:3.5rem}
   }
   .phones .phone-left .phone-screen,.phones .phone-right .phone-screen{border-radius:1.55rem}
   .phones .phone-left{
-    margin-right:-21px;
-    transform:rotateY(13deg) rotateZ(-5deg);
+    margin-right:-24px;
+    transform:rotateZ(-6deg);
     transform-origin:82% 92%;
     box-shadow:-18px 34px 60px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset 1px 0 0 rgba(255,255,255,.14);
   }
   .phones .phone-right{
-    margin-left:-21px;
-    transform:rotateY(-13deg) rotateZ(5deg);
+    margin-left:-24px;
+    transform:rotateZ(6deg);
     transform-origin:18% 92%;
     box-shadow:18px 34px 60px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset -1px 0 0 rgba(255,255,255,.14);
   }
@@ -579,4 +582,31 @@ footer{padding-bottom:3.5rem}
   .phones .phone-left .phone-screen img{content:url(/action/study-1.webp)}
   .phones .phone-center .phone-screen img{content:url(/action/finance-1.webp)}
   .phones .phone-right .phone-screen img{content:url(/action/habit-1.webp)}
+}
+
+/* ===== desktop hero blur fix (>=641px) =====
+   Side phones (Study/Habit) looked blurry on desktop: rotateY +
+   perspective resamples the screen image, and the float animation
+   keeps it moving at sub-pixel offsets. Same fix as mobile: fan look
+   from rotateZ only, no 3D turn, no float on the side phones, so the
+   1080px screens stay crisp like the center Finance phone. */
+@media(min-width:641px){
+  .phones{perspective:none}
+  .phones .phone-left,.phones .phone-right{
+    width:min(300px,30vw);
+    animation:none;
+    backface-visibility:hidden;
+  }
+  .phones .phone-left{
+    margin-right:-1vw;
+    transform:rotateZ(-4deg);
+    transform-origin:82% 92%;
+    box-shadow:-24px 44px 80px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset 1px 0 0 rgba(255,255,255,.14);
+  }
+  .phones .phone-right{
+    margin-left:-1vw;
+    transform:rotateZ(4deg);
+    transform-origin:18% 92%;
+    box-shadow:24px 44px 80px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset -1px 0 0 rgba(255,255,255,.14);
+  }
 }
