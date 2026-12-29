@@ -1419,3 +1419,17 @@ button,input,select,textarea{font-family:inherit}
 @media(min-width:901px){
   .testimonial-card:last-child{grid-column:1/-1;width:calc(50% - .7rem);justify-self:center}
 }
+
+/* indie footer */
+.site-footer{border-top:1px solid var(--line);background:var(--bg2,#0a0c0b);text-align:center;padding:3.2rem 1.25rem 3.5rem;color:var(--muted);display:grid;gap:1rem;justify-items:center}
+.site-footer .logo{color:#fff}
+.footer-line{max-width:34rem;margin:0;font-size:1rem;line-height:1.6}
+.footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;font-weight:700;font-size:.98rem}
+.footer-links a{color:#d7ddd8;text-decoration:none}
+.footer-links a:hover{color:var(--lime)}
+.footer-fine{margin:.4rem 0 0;font-size:.9rem}
+@media(max-width:640px){
+  .site-footer{padding:2.6rem 1.1rem 3rem;gap:.9rem}
+  .footer-line{font-size:.98rem}
+  .footer-links{gap:.55rem 1.25rem;font-size:.95rem}
+}

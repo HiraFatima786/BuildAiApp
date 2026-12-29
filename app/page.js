@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <main>
       <header className="nav">
-        <span className="logo"><i className="logo-dot">✦</i> Build AI Apps</span>
+        <span className="logo"><i className="logo-dot">✦</i> AI Powered Apps</span>
         <nav aria-label="Page">
           <a href="#apps">Apps</a><a href="#library">Library</a><a href="#guides">Guides</a>
         </nav>
@@ -54,6 +54,18 @@ export default function Home() {
       <TestimonialsSection />
       <FaqSection />
 
+      <footer className="site-footer">
+        <span className="logo"><i className="logo-dot">✦</i> AI Powered Apps</span>
+        <p className="footer-line">Built by an indie developer. Learn the skill, create AI integrated professional apps.</p>
+        <nav className="footer-links" aria-label="Footer">
+          <a href="#apps">Apps</a>
+          <a href="#library">Library</a>
+          <a href="#guides">Guides</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <p className="footer-fine">© 2026 AI Powered Apps. Made with care.</p>
+      </footer>
     </main>
   );
 }
