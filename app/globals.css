@@ -804,21 +804,34 @@ footer{padding-bottom:3.5rem}
   .guides .guide-scroll img.on{animation:none}
 }
 
-/* ===== Inside the Guides — scroll to the Buy now to reveal button =====
-   Each guide scrolls until the "Buy now to reveal" button is clearly
-   visible inside the laptop, then changes to the next guide at once,
-   with no hold at the bottom. */
-.guides .guide-scroll img.on{animation:guide-button-scroll 2.65s linear forwards}
+/* ===== Inside the Guides — slow start, then scroll to the button =====
+   Each guide eases in slowly for roughly the first 0.95s so the front
+   text is readable, then continues at the previous constant speed
+   until the "Buy now to reveal" button is clearly visible. It then
+   changes to the next guide at once, with no hold at the bottom.
+   The sampled ease-in stops join smoothly into the constant-speed
+   remainder; the longer 3.16s cycle preserves that later speed. */
+.guides .guide-scroll img.on{animation:guide-button-scroll 3.16s linear forwards}
 @keyframes guide-button-scroll{
-  from{transform:translateY(0)}
-  to{transform:translateY(-42%)}
+  0%{transform:translateY(0)}
+  6%{transform:translateY(-.28%)}
+  12%{transform:translateY(-1.12%)}
+  18%{transform:translateY(-2.52%)}
+  24%{transform:translateY(-4.48%)}
+  30%{transform:translateY(-7%)}
+  100%{transform:translateY(-42%)}
 }
 @media(max-width:900px){
   .guides .guide-scroll img.on{animation-name:guide-button-scroll-mobile}
 }
 @keyframes guide-button-scroll-mobile{
-  from{transform:translateY(0)}
-  to{transform:translateY(-36%)}
+  0%{transform:translateY(0)}
+  6%{transform:translateY(-.24%)}
+  12%{transform:translateY(-.96%)}
+  18%{transform:translateY(-2.16%)}
+  24%{transform:translateY(-3.84%)}
+  30%{transform:translateY(-6%)}
+  100%{transform:translateY(-36%)}
 }
 @media(prefers-reduced-motion:reduce){
   .guides .guide-scroll img.on{animation:none}
@@ -829,7 +842,7 @@ footer{padding-bottom:3.5rem}
    laptop itself changes: thinner, cuter, Mac-like — slim uniform bezel
    with a camera dot, rounded display corners, a thin space-grey
    aluminium wedge base with a thumb scoop, and a soft shadow. */
-.guides .laptop-stage{max-width:min(660px,90vw)}
+.guides .laptop-stage{max-width:min(590px,88vw)}
 .guides .laptop{filter:drop-shadow(0 30px 44px rgba(0,0,0,.55))}
 .guides .laptop-screen{
   padding:10px 10px 9px;
@@ -874,7 +887,7 @@ footer{padding-bottom:3.5rem}
 .guides .laptop-screen{width:92%;margin:0 auto}
 .guides .macbook-deck{
   position:relative;z-index:2;
-  width:112%;height:112px;margin:-1px 0 0 -6%;
+  width:112%;height:100px;margin:-1px 0 0 -6%;
   background:linear-gradient(180deg,#e8eaec 0%,#cfd3d8 34%,#aeb4bb 72%,#878e96 100%);
   clip-path:polygon(7.5% 0,92.5% 0,100% 86%,98.6% 100%,1.4% 100%,0 86%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
@@ -918,9 +931,9 @@ footer{padding-bottom:3.5rem}
 }
 .guides .guide-name{margin-top:2.7rem}
 @media(max-width:900px){
-  .guides .laptop-stage{width:min(330px,92vw);max-width:min(330px,92vw)}
+  .guides .laptop-stage{width:min(300px,88vw);max-width:min(300px,88vw)}
   .guides .laptop-screen{width:88%}
-  .guides .macbook-deck{height:62px}
+  .guides .macbook-deck{height:56px}
   .guides .macbook-keyboard{gap:1.6px;padding:3px;border-radius:5px}
   .guides .macbook-keyboard i{border-radius:2px}
   .guides .macbook-speaker{background-size:4px 4px}

@@ -141,14 +141,14 @@ const GUIDES = [
 export function GuidesSection() {
   const [idx, setIdx] = useState(0);
   const [run, setRun] = useState(0);
-  // Every guide scrolls from its front text until the "Buy now to
-  // reveal" button is clearly visible, holds there briefly, then
-  // changes to the next guide.
+  // Every guide starts scrolling slowly so its front text can be
+  // seen, then continues at the usual speed until the "Buy now to
+  // reveal" button is clearly visible and changes at once.
   useEffect(() => {
     const t = setTimeout(() => {
       setIdx(v => (v + 1) % GUIDES.length);
       setRun(v => v + 1);
-    }, 2650);
+    }, 3160);
     return () => clearTimeout(t);
   }, [idx, run]);
   useEffect(() => {
