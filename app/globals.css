@@ -618,3 +618,12 @@ footer{padding-bottom:3.5rem}
     box-shadow:24px 44px 80px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset -1px 0 0 rgba(255,255,255,.14);
   }
 }
+
+/* ===== hero ticks balance (AI Apps tick removed, 4 ticks left) =====
+   Desktop: 2+2 rows centered. Mobile: 2 / 1 / 1 centered pyramid. */
+@media(min-width:641px){
+  .hero-ticks{max-width:46rem}
+}
+@media(max-width:640px){
+  .hero-ticks li:nth-child(3){grid-column:1/-1;justify-self:center;width:min(100%,12rem)}
+}

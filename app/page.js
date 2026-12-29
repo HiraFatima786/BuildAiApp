@@ -33,7 +33,6 @@ export default function Home() {
           Learn with video lessons, PDF guides and ready-made prompts.
         </p>
         <ul className="hero-ticks" aria-label="What you get">
-          <li>AI Apps</li>
           <li>Complete Video Guide</li>
           <li>Complete PDF Guides</li>
           <li>Ready-Made Prompts</li>
