@@ -277,3 +277,44 @@ export function WhatYouCanBuildSection() {
   );
 }
 
+
+const TESTIMONIAL_PLACEHOLDERS = [1, 2, 3, 4, 5];
+
+export function TestimonialsSection() {
+  const [active, setActive] = useState(0);
+  const sliderRef = useRef(null);
+  const onScroll = () => {
+    const el = sliderRef.current;
+    if (!el || !el.firstElementChild) return;
+    const step = el.firstElementChild.getBoundingClientRect().width + 14;
+    setActive(Math.max(0, Math.min(TESTIMONIAL_PLACEHOLDERS.length - 1, Math.round(el.scrollLeft / step))));
+  };
+  return (
+    <section className="section testimonials" id="testimonials">
+      <p className="eyebrow">Testimonials</p>
+      <h2>Real People. <em>Real Apps.</em></h2>
+      <p className="lead">Real words from real people who learned the skill and created their own AI apps.</p>
+      <div className="testimonial-grid" ref={sliderRef} onScroll={onScroll} aria-label="Testimonials">
+        {TESTIMONIAL_PLACEHOLDERS.map(item => (
+          <article className="testimonial-card" key={item} aria-label={`Real testimonial placeholder ${item}`}>
+            <p className="testimonial-badge">Real testimonial here</p>
+            <p className="testimonial-stars" aria-hidden="true">★★★★★</p>
+            <blockquote>“Their own words will go here — what they created, and how it felt to make their first AI app.”</blockquote>
+            <div className="testimonial-person">
+              <span className="testimonial-avatar" aria-hidden="true">?</span>
+              <p><strong>Name here</strong><span>App they created here</span></p>
+              <span className="testimonial-app">AI App</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="testimonial-slider-ui" aria-hidden="true">
+        <div className="testimonial-dots">
+          {TESTIMONIAL_PLACEHOLDERS.map((item, i) => <span key={item} className={i === active ? "on" : ""} />)}
+        </div>
+        <p>Swipe to see more <span>→</span></p>
+      </div>
+      <p className="testimonial-foot">Your app could be next. <em>Learn the skill, create your own.</em></p>
+    </section>
+  );
+}
