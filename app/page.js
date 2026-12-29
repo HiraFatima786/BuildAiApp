@@ -33,8 +33,8 @@ export default function Home() {
           <s>Simple Apps</s><span aria-hidden="true">→</span><strong>AI Integrated Apps</strong>
         </p>
         <ul className="hero-ticks" aria-label="What you get">
-          <li>Complete PDF Guides</li>
-          <li>Complete Video Tutorials</li>
+          <li>PDF Guides</li>
+          <li>Video Tutorials</li>
           <li>Learn Skill to Create Your Own</li>
           <li>All Apps at One Place</li>
           <li>Professional AI Apps in Minutes</li>
