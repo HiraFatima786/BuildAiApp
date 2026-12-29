@@ -1167,3 +1167,15 @@ button,input,select,textarea{font-family:inherit}
   .bubble{font-size:14px;font-weight:700;line-height:1.35}
   .pricing h2{font-size:1.62rem;line-height:1.22}
 }
+
+/* ===== hero upgrade pill: Simple Apps -> AI Integrated Apps ===== */
+.hero-upgrade-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;max-width:calc(100vw - 2rem);margin:1.65rem auto 0;padding:.68rem 1.25rem;border:1px solid rgba(163,230,53,.55);border-radius:999px;background:linear-gradient(135deg,rgba(163,230,53,.14),rgba(255,255,255,.045) 55%,rgba(163,230,53,.08));box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 12px 34px rgba(0,0,0,.34),0 0 28px rgba(163,230,53,.12);backdrop-filter:blur(10px);font-size:16px;line-height:1.2;white-space:nowrap}
+.hero-upgrade-pill s{color:rgba(255,255,255,.58);font-weight:700;text-decoration-line:line-through;text-decoration-color:#fb7185;text-decoration-thickness:2px;text-decoration-skip-ink:none}
+.hero-upgrade-pill span{color:var(--lime);font-weight:900}
+.hero-upgrade-pill strong{color:#fff;font-weight:900;letter-spacing:.01em}
+.hero-upgrade-pill strong::before{content:"✦ ";color:var(--lime)}
+.hero .hero-ticks{margin-top:1.65rem}
+@media(max-width:640px){
+  .hero-upgrade-pill{gap:.5rem;margin-top:1.25rem;padding:.6rem 1rem;font-size:14px}
+  .hero .hero-ticks{margin-top:1.25rem}
+}

@@ -29,6 +29,9 @@ export default function Home() {
         <div className="glow glow-lime" /><div className="glow glow-purple" /><div className="glow glow-cyan" />
         <p className="pill">✦ Beginner friendly, no coding</p>
         <h1>Build Your Own{" "}<br />Free AI Apps in{" "}<br /><em>3 Simple Steps</em></h1>
+        <p className="hero-upgrade-pill" aria-label="Not simple apps, AI integrated apps">
+          <s>Simple Apps</s><span aria-hidden="true">→</span><strong>AI Integrated Apps</strong>
+        </p>
         <ul className="hero-ticks" aria-label="What you get">
           <li>Complete PDF Guides</li>
           <li>Complete Video Tutorials</li>
