@@ -787,7 +787,7 @@ footer{padding-bottom:3.5rem}
    guide starts immediately at that halfway point. */
 .guides .guide-scroll img.on{
   transition:none;
-  animation:guide-half-scroll 4.3s linear forwards;
+  animation:guide-half-scroll 2.9s linear forwards;
 }
 @keyframes guide-half-scroll{
   from{transform:translateY(0)}
