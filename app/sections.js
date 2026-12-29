@@ -141,25 +141,26 @@ const GUIDES = [
 export function GuidesSection() {
   const [paused, setPaused] = useState(false);
   const [idx, setIdx] = useState(0);
-  // phase: "front" (front text + Tap to reveal) -> "revealed" (desktop:
+  // phase: "front" (front text holds) -> auto "revealed" (desktop:
   // scrolls to the blurred screens) or "half" (mobile: half layout, then
-  // straight to the next guide)
+  // straight to the next guide). No button; it cycles on its own.
   const [phase, setPhase] = useState("front");
   const next = () => { setIdx(v => (v + 1) % GUIDES.length); setPhase("front"); };
   useEffect(() => {
     if (paused && phase === "front") return;
-    const ms = phase === "front" ? 6500 : phase === "revealed" ? 3400 : 1700;
-    const t = setTimeout(next, ms);
+    if (phase === "front") {
+      const t = setTimeout(() => {
+        setPhase(window.matchMedia("(max-width: 900px)").matches ? "half" : "revealed");
+      }, 3800);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(next, phase === "revealed" ? 2700 : 1700);
     return () => clearTimeout(t);
   }, [paused, idx, phase]);
   useEffect(() => {
     const img = new Image();
     img.src = `/guides/${GUIDES[(idx + 1) % GUIDES.length][0]}.webp`;
   }, [idx]);
-  const tap = () => {
-    if (phase !== "front") return;
-    setPhase(window.matchMedia("(max-width: 900px)").matches ? "half" : "revealed");
-  };
   const pick = i => { setIdx(i); setPhase("front"); };
   const [guide, name] = GUIDES[idx];
   return (
@@ -172,12 +173,6 @@ export function GuidesSection() {
           <div className="laptop-screen">
             <div className={`guide-scroll phase-${phase}`}>
               <img key={guide} src={`/guides/${guide}.webp`} alt={`Build Your Own Free ${name} with AI — guide cover`} className="on" loading="eager" />
-              {phase === "front" && (
-                <button type="button" className="tap-reveal" onClick={tap} aria-label={`Tap to reveal the ${name} guide preview`}>
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
-                  Tap to reveal
-                </button>
-              )}
             </div>
           </div>
           <div className="laptop-base"><span/></div>
