@@ -139,24 +139,23 @@ const GUIDES = [
 ];
 
 export function GuidesSection() {
-  const [paused, setPaused] = useState(false);
   const [idx, setIdx] = useState(0);
-  // phase: "front" (front text holds) -> auto "revealed" (desktop:
-  // scrolls to the blurred screens) or "half" (mobile: half layout, then
-  // straight to the next guide). No button; it cycles on its own.
+  // The scroll keeps moving on its own: front text holds briefly, then
+  // the page scrolls continuously down inside the laptop to the blurred
+  // screens (desktop) or the half layout (mobile), then the next guide.
+  // No button and no hover pause — the scroll never stops.
   const [phase, setPhase] = useState("front");
   const next = () => { setIdx(v => (v + 1) % GUIDES.length); setPhase("front"); };
   useEffect(() => {
-    if (paused && phase === "front") return;
     if (phase === "front") {
       const t = setTimeout(() => {
         setPhase(window.matchMedia("(max-width: 900px)").matches ? "half" : "revealed");
-      }, 3800);
+      }, 2000);
       return () => clearTimeout(t);
     }
-    const t = setTimeout(next, phase === "revealed" ? 2700 : 1700);
+    const t = setTimeout(next, phase === "revealed" ? 4600 : 3000);
     return () => clearTimeout(t);
-  }, [paused, idx, phase]);
+  }, [idx, phase]);
   useEffect(() => {
     const img = new Image();
     img.src = `/guides/${GUIDES[(idx + 1) % GUIDES.length][0]}.webp`;
@@ -169,7 +168,7 @@ export function GuidesSection() {
       <h2>Inside the <em>Guides</em></h2>
       <p className="lead">Open a guide, <em>copy the prompt</em>, paste it — your AI app is ready <em>in minutes</em>. No coding, no guesswork.</p>
       <div className="laptop-stage">
-        <div className="laptop" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="laptop">
           <div className="laptop-screen">
             <div className={`guide-scroll phase-${phase}`}>
               <img key={guide} src={`/guides/${guide}.webp`} alt={`Build Your Own Free ${name} with AI — guide cover`} className="on" loading="eager" />

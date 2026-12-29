@@ -52,7 +52,7 @@ export default function Home() {
       <footer>
         <span className="logo">AI Apps<span>.</span></span>
         <p>Build your own AI apps in 3 simple steps. No coding. All apps in a single place.</p>
-        <p className="fine">You need an AI account to build the apps. The apps you build are yours.</p>
+        <p className="fine">You need an AI account to build the apps, described in the guide. The apps you build are yours.</p>
       </footer>
 
     </main>
