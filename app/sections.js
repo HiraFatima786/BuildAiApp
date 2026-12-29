@@ -159,9 +159,9 @@ export function GuidesSection() {
   const [guide, name] = GUIDES[idx];
   return (
     <section className="section guides" id="guides">
-      <p className="eyebrow">6 complete PDF + video guides</p>
+      <p className="eyebrow">All apps PDF and video guides</p>
       <h2>Inside the <em>Guides</em></h2>
-      <p className="lead">Open a guide, <em>copy the prompt</em>, paste it — your AI app is ready <em>in minutes</em>. No coding, no guesswork.</p>
+      <p className="lead">Open a guide, <em>follow simple steps</em> — no coding, no design skills. Professional apps <em>in minutes</em>, a complete workflow.</p>
       <div className="laptop-stage">
         <div className="laptop">
           <div className="laptop-screen">
@@ -178,9 +178,6 @@ export function GuidesSection() {
           <button key={g} role="tab" aria-selected={i===idx} aria-label={n} className={i===idx?"on":""} onClick={() => pick(i)} />
         ))}
       </div>
-      <ul className="guide-checks">
-        <li>12 pages each</li><li>Copy-paste prompts</li><li>Fix prompts included</li><li>Video tutorials</li><li>Beginner friendly</li>
-      </ul>
     </section>
   );
 }
