@@ -985,3 +985,77 @@ main{overflow-x:clip}
 @media(max-width:340px){
   .hero-ticks{font-size:.7rem;letter-spacing:-.02em}
 }
+
+/* ===== Pricing — Layout 3 premium glow wide card =====
+   Guides section now ends at the laptop (no guide name or dots);
+   pricing follows with the wide lime-glow card: price and button on
+   the left, the final feature list in two columns on the right. */
+.guides{padding-bottom:0}
+.pricing{
+  max-width:82rem;
+  padding-top:clamp(3.8rem,7vw,6rem);
+  padding-bottom:clamp(5rem,9vw,7.5rem);
+  background:radial-gradient(56rem 30rem at 50% 42%,rgba(163,230,53,.09),transparent 68%);
+}
+.pricing h2{max-width:64rem;margin-left:auto;margin-right:auto;font-size:clamp(2.35rem,4.7vw,4rem);text-wrap:balance}
+.pricing .lead{max-width:48rem}
+.pricing-card{
+  position:relative;
+  display:grid;grid-template-columns:minmax(17rem,.82fr) minmax(0,1.35fr);
+  gap:clamp(2rem,4vw,3.4rem);align-items:center;
+  max-width:70rem;margin:3.4rem auto 0;padding:clamp(2.4rem,4vw,3.4rem);
+  text-align:left;
+  background:linear-gradient(145deg,rgba(163,230,53,.07),rgba(17,20,19,.96) 42%,#0a0d0b);
+  border:1.5px solid rgba(163,230,53,.78);border-radius:1.9rem;
+  box-shadow:0 0 0 1px rgba(163,230,53,.10),0 0 72px rgba(163,230,53,.17),0 34px 90px rgba(0,0,0,.62);
+}
+.pricing-badge{
+  position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+  margin:0;padding:.48rem 1.35rem;border-radius:999px;white-space:nowrap;
+  background:var(--lime);color:#101603;
+  font-size:.88rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 12px 34px rgba(163,230,53,.32);
+}
+.pricing-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.55rem .85rem;margin:0}
+.pricing-price s{color:#8f9891;font-size:1.75rem;font-weight:850;text-decoration-line:line-through;text-decoration-color:#ef4444;text-decoration-thickness:3px}
+.pricing-price strong{font-size:4.65rem;line-height:.95;font-weight:950;letter-spacing:-.045em}
+.pricing-price span{color:var(--lime);font-size:1rem;font-weight:900}
+.pricing-payment{margin-top:1rem;color:#d7ddd8;font-size:1.02rem;font-weight:800}
+.pricing-button{
+  width:100%;margin-top:1.7rem;padding:1.08rem 1.4rem;border:0;border-radius:999px;
+  background:var(--lime);color:#101603;cursor:pointer;
+  font:inherit;font-size:1.08rem;font-weight:950;
+  box-shadow:0 16px 42px rgba(163,230,53,.34);
+  transition:transform .2s,box-shadow .2s;
+}
+.pricing-button:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(163,230,53,.42)}
+.pricing-checkout{margin-top:1rem;color:var(--muted);font-size:.95rem;font-weight:750;text-align:center}
+.pricing-features{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1.7rem;
+  margin:0;padding:0 0 0 clamp(1.8rem,3.4vw,3rem);list-style:none;
+  border-left:1px solid rgba(255,255,255,.13);
+}
+.pricing-features li{display:flex;align-items:flex-start;gap:.68rem;color:#f2f5f2;font-size:1rem;font-weight:780;line-height:1.35}
+.pricing-features li::before{
+  content:"✓";flex:0 0 auto;display:grid;place-items:center;
+  width:1.42rem;height:1.42rem;margin-top:-.02rem;border-radius:50%;
+  background:rgba(163,230,53,.20);color:var(--lime);
+  font-size:.82rem;font-weight:950;
+}
+@media(max-width:900px){
+  .pricing{padding:3.7rem 1rem 5rem}
+  .pricing .eyebrow{font-size:.76rem;letter-spacing:.19em}
+  .pricing h2{font-size:2.08rem;line-height:1.16;margin-top:.95rem}
+  .pricing .lead{font-size:1.05rem;margin-top:1.05rem}
+  .pricing-card{grid-template-columns:minmax(0,1fr);gap:0;margin-top:2.9rem;padding:2.55rem 1.35rem 1.9rem;border-radius:1.65rem}
+  .pricing-badge{font-size:.78rem;padding:.5rem 1.05rem}
+  .pricing-offer{text-align:center}
+  .pricing-price{justify-content:center}
+  .pricing-price s{font-size:1.55rem}
+  .pricing-price strong{font-size:4.25rem}
+  .pricing-price span{flex-basis:100%;margin-top:.15rem;font-size:1.02rem}
+  .pricing-payment{margin-top:.75rem;font-size:.98rem}
+  .pricing-button{margin-top:1.45rem;padding:1.02rem 1rem}
+  .pricing-features{grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.8rem;padding:1.7rem .15rem 0;border-left:0;border-top:1px solid rgba(255,255,255,.13)}
+  .pricing-features li{font-size:.99rem}
+}

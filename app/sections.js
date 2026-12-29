@@ -155,7 +155,6 @@ export function GuidesSection() {
     const img = new Image();
     img.src = `/guides/${GUIDES[(idx + 1) % GUIDES.length][0]}.webp`;
   }, [idx]);
-  const pick = i => { setIdx(i); setRun(v => v + 1); };
   const [guide, name] = GUIDES[idx];
   return (
     <section className="section guides" id="guides">
@@ -179,11 +178,44 @@ export function GuidesSection() {
           </div>
         </div>
       </div>
-      <p className="guide-name" key={name}>{name} guide</p>
-      <div className="guide-dots" role="tablist" aria-label="Guides">
-        {GUIDES.map(([g,n],i) => (
-          <button key={g} role="tab" aria-selected={i===idx} aria-label={n} className={i===idx?"on":""} onClick={() => pick(i)} />
-        ))}
+    </section>
+  );
+}
+
+const PRICING_FEATURES = [
+  "Complete PDF guides for all AI apps + future AI apps included",
+  "Complete video tutorials",
+  "Ready-made prompts",
+  "Every app AI integrated",
+  "Your data stays saved and private",
+  "All your apps in one place",
+  "Build once, use it forever",
+  "Shareable links",
+  "Skill to create your own AI apps forever",
+  "One-time payment, no monthly fees",
+];
+
+export function PricingSection() {
+  return (
+    <section className="section pricing" id="pricing">
+      <p className="eyebrow">Complete bundle · Launch offer</p>
+      <h2>Learn the Skill. Create <em>Unlimited AI Integrated Professional Apps.</em> Get Your Complete Bundle Today.</h2>
+      <p className="lead">Video tutorials, PDF guides and ready-made prompts that teach you to create your own AI apps — no coding, no design skills.</p>
+      <div className="pricing-card">
+        <p className="pricing-badge">Launch price — Save $50</p>
+        <div className="pricing-offer">
+          <p className="pricing-price">
+            <s>$99</s>
+            <strong>$49</strong>
+            <span>Save $50 at launch</span>
+          </p>
+          <p className="pricing-payment">One-time payment · No monthly fee</p>
+          <button type="button" className="pricing-button">Get Instant Access <span aria-hidden="true">→</span></button>
+          <p className="pricing-checkout">Instant access · Secure checkout</p>
+        </div>
+        <ul className="pricing-features">
+          {PRICING_FEATURES.map(feature => <li key={feature}>{feature}</li>)}
+        </ul>
       </div>
     </section>
   );
