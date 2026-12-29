@@ -280,6 +280,12 @@ export function WhatYouCanBuildSection() {
 
 const TESTIMONIALS = [
   {
+    quote: "I used to download separate apps from the app store. This is a game changer — all my apps are now in one place. The best part? No separate subscriptions, and AI is integrated in the apps for free.",
+    name: "Zendia",
+    detail: "UK · All Apps in One Place",
+    initials: "Z",
+  },
+  {
     quote: "I built an AI content app for my Instagram. It writes engaging posts for my niche and has made managing my page so much easier.",
     name: "Laura Kore",
     detail: "USA · AI Instagram Content App",
@@ -338,6 +344,76 @@ export function TestimonialsSection() {
         <p>Swipe to see more <span>→</span></p>
       </div>
       <p className="testimonial-foot">Your app could be next. <em>Learn the skill, create your own.</em></p>
+    </section>
+  );
+}
+
+const FAQS = [
+  [
+    "Will future apps be included in my plan?",
+    "Yes. Early buyers get guides for all future AI apps included. Later, each new guide will be sold separately.",
+  ],
+  [
+    "Can I build AI apps for free?",
+    "Yes, you can build AI apps for free. You only pay once to learn the skill.",
+  ],
+  [
+    "Will all my apps be in one place?",
+    "Yes, all your apps live in one library. No separate downloads.",
+  ],
+  [
+    "Can I integrate AI in my apps for free?",
+    "Yes, AI is integrated in every app for free.",
+  ],
+  [
+    "Do I need coding experience?",
+    "No, it is beginner friendly with simple steps.",
+  ],
+  [
+    "What will I get?",
+    "PDF guides, video tutorials and ready-made prompts to learn the skill.",
+  ],
+  [
+    "How long does it take to build an app?",
+    "Your app is ready in a few minutes.",
+  ],
+  [
+    "Do I need an AI account?",
+    "Yes, a free AI account. The guide shows you how to get started.",
+  ],
+  [
+    "Are the apps mine forever?",
+    "Yes, build once and use it forever. One-time payment, no monthly fees.",
+  ],
+  [
+    "Can I build my own ideas?",
+    "Yes, learn the skill and create your own AI apps.",
+  ],
+];
+
+export function FaqSection() {
+  const columns = [FAQS.slice(0, 5), FAQS.slice(5)];
+
+  return (
+    <section className="section faq" id="faq">
+      <p className="eyebrow">Frequently asked questions</p>
+      <h2>Questions? <em>Answered.</em></h2>
+      <p className="lead">Everything you need to know before you start building your AI apps.</p>
+      <div className="faq-columns">
+        {columns.map((column, columnIndex) => (
+          <div className="faq-column" key={columnIndex}>
+            {column.map(([question, answer], index) => (
+              <details className="faq-item" key={question} open={columnIndex === 0 && index === 0}>
+                <summary>
+                  <span>{question}</span>
+                  <i aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
