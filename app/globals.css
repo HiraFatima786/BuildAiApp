@@ -948,3 +948,40 @@ footer{padding-bottom:3.5rem}
 @media(max-width:900px){
   .guides .laptop-screen>div{aspect-ratio:16/10}
 }
+
+/* ===== mobile horizontal scroll fix =====
+   The page could pan sideways on real phones: overflow-x was only on
+   body (some mobile browsers ignore that alone), and a few elements
+   sat right on or past the screen edge — hero side phones, the
+   library phones, the action bubble, and the hero tick pills on
+   narrow screens. Clip horizontally at every level (overflow:clip
+   keeps the sticky nav working) and pull those elements inside. */
+html,body{overflow-x:clip;max-width:100%}
+main{overflow-x:clip}
+.guides{overflow-x:clip}
+@media(max-width:900px){
+  .library-grid{grid-template-columns:minmax(0,1fr)}
+  .library-phones{width:min(350px,100%)}
+  .lib-main{width:min(262px,67vw);right:6px}
+  .lib-finance{width:min(218px,56vw);left:2px;transform:rotate(-5deg)}
+}
+@media(max-width:640px){
+  .phones .phone-left{margin-right:-32px}
+  .phones .phone-right{margin-left:-32px}
+  .hero-ticks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+  .hero-ticks li{min-width:0}
+  .bubble.left{left:-58px}
+  .bubble.right{right:-58px}
+}
+@media(max-width:400px){
+  .hero-ticks{font-size:.76rem;gap:.45rem}
+  .hero-ticks li{padding:.45rem .35rem;gap:.35rem}
+  .hero-ticks li::before{width:1rem;height:1rem;font-size:.62rem}
+}
+@media(max-width:370px){
+  .bubble.left{left:-50px}
+  .bubble.right{right:-50px}
+}
+@media(max-width:340px){
+  .hero-ticks{font-size:.7rem;letter-spacing:-.02em}
+}
