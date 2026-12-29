@@ -140,27 +140,22 @@ const GUIDES = [
 
 export function GuidesSection() {
   const [idx, setIdx] = useState(0);
-  // The scroll keeps moving on its own: front text holds briefly, then
-  // the page scrolls continuously down inside the laptop to the blurred
-  // screens (desktop) or the half layout (mobile), then the next guide.
-  // No button and no hover pause — the scroll never stops.
-  const [phase, setPhase] = useState("front");
-  const next = () => { setIdx(v => (v + 1) % GUIDES.length); setPhase("front"); };
+  const [run, setRun] = useState(0);
+  // Every guide scrolls continuously from its front text to only the
+  // halfway point of the blurred phones, then moves straight to the next
+  // guide. There is deliberately no hold at the start or the end.
   useEffect(() => {
-    if (phase === "front") {
-      const t = setTimeout(() => {
-        setPhase(window.matchMedia("(max-width: 900px)").matches ? "half" : "revealed");
-      }, 2000);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(next, phase === "revealed" ? 4600 : 3000);
+    const t = setTimeout(() => {
+      setIdx(v => (v + 1) % GUIDES.length);
+      setRun(v => v + 1);
+    }, 5200);
     return () => clearTimeout(t);
-  }, [idx, phase]);
+  }, [idx, run]);
   useEffect(() => {
     const img = new Image();
     img.src = `/guides/${GUIDES[(idx + 1) % GUIDES.length][0]}.webp`;
   }, [idx]);
-  const pick = i => { setIdx(i); setPhase("front"); };
+  const pick = i => { setIdx(i); setRun(v => v + 1); };
   const [guide, name] = GUIDES[idx];
   return (
     <section className="section guides" id="guides">
@@ -170,8 +165,8 @@ export function GuidesSection() {
       <div className="laptop-stage">
         <div className="laptop">
           <div className="laptop-screen">
-            <div className={`guide-scroll phase-${phase}`}>
-              <img key={guide} src={`/guides/${guide}.webp`} alt={`Build Your Own Free ${name} with AI — guide cover`} className="on" loading="eager" />
+            <div className="guide-scroll">
+              <img key={`${guide}-${run}`} src={`/guides/${guide}.webp`} alt={`Build Your Own Free ${name} with AI — guide cover`} className="on" loading="eager" />
             </div>
           </div>
           <div className="laptop-base"><span/></div>

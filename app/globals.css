@@ -778,3 +778,28 @@ footer{padding-bottom:3.5rem}
   .guides .guide-scroll img{transition:transform 2.6s cubic-bezier(.45,0,.2,1),opacity .6s ease}
   .guides .guide-name{margin-top:2rem}
 }
+
+/* ===== Inside the Guides — continuous scroll to half the phones =====
+   The page never holds still: it moves at a constant speed from the
+   front text through the blurred paragraph until only about half of
+   the blurred phones (and the "Buy now to reveal" pill) are visible.
+   It never scrolls to the phones' bottoms or the page footer; the next
+   guide starts immediately at that halfway point. */
+.guides .guide-scroll img.on{
+  transition:none;
+  animation:guide-half-scroll 5.2s linear forwards;
+}
+@keyframes guide-half-scroll{
+  from{transform:translateY(0)}
+  to{transform:translateY(-27%)}
+}
+@media(max-width:900px){
+  .guides .guide-scroll img.on{animation-name:guide-half-scroll-mobile}
+}
+@keyframes guide-half-scroll-mobile{
+  from{transform:translateY(0)}
+  to{transform:translateY(-23%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .guides .guide-scroll img.on{animation:none}
+}
