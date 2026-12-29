@@ -1,4 +1,4 @@
-import { ActionSection, LibrarySection, GuidesSection, PricingSection } from "./sections";
+import { ActionSection, LibrarySection, GuidesSection, PricingSection, WhatYouCanBuildSection } from "./sections";
 
 function Phone({ src, alt, className = "" }) {
   return (
@@ -50,6 +50,7 @@ export default function Home() {
       <LibrarySection />
       <GuidesSection />
       <PricingSection />
+      <WhatYouCanBuildSection />
 
     </main>
   );

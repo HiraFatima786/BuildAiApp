@@ -220,3 +220,60 @@ export function PricingSection() {
     </section>
   );
 }
+
+const BUILD_IDEAS = [
+  ["🏋️", "AI Fitness Coach", "Workout plans that adapt to your progress"],
+  ["🍽️", "AI Meal Planner", "Weekly meals and one shopping list"],
+  ["✈️", "AI Travel Planner", "Your whole trip, planned day by day"],
+  ["💼", "AI Interview Prep", "Practice with AI before the big day"],
+  ["🎯", "AI Goal Tracker", "Turn big goals into daily steps"],
+];
+
+export function WhatYouCanBuildSection() {
+  const [active, setActive] = useState(0);
+  const sliderRef = useRef(null);
+  const onScroll = () => {
+    const el = sliderRef.current;
+    if (!el || !el.firstElementChild) return;
+    const step = el.firstElementChild.getBoundingClientRect().width + 14;
+    setActive(Math.max(0, Math.min(BUILD_IDEAS.length - 1, Math.round(el.scrollLeft / step))));
+  };
+  return (
+    <section className="section build" id="what-you-can-build">
+      <div className="build-grid">
+        <div className="build-copy">
+          <p className="eyebrow build-eyebrow">Imagine it. Build it.</p>
+          <h2>One Skill.<br /><em>Endless Apps.</em></h2>
+          <p className="build-lead">Learn how it works once, then create apps for <strong>any idea</strong> — like an AI wedding planner with your full guest list, RSVPs, seating and budget in <strong>one place</strong>.</p>
+          <div className="build-ideas" ref={sliderRef} onScroll={onScroll} aria-label="More AI app ideas">
+            {BUILD_IDEAS.map(([icon, name, line]) => (
+              <article className="build-idea" key={name}>
+                <span className="build-idea-icon" aria-hidden="true">{icon}</span>
+                <div><h3>{name}</h3><p>{line}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="build-slider-ui" aria-hidden="true">
+            <div className="build-dots">{BUILD_IDEAS.map((idea, i) => <span key={idea[1]} className={i === active ? "on" : ""} />)}</div>
+            <p>Swipe to see more <span>→</span></p>
+          </div>
+        </div>
+        <article className="build-example" aria-label="Example idea: AI Wedding Planner">
+          <p className="build-example-badge">Example idea</p>
+          <h3><span aria-hidden="true">💍</span> AI Wedding Planner</h3>
+          <p className="build-example-sub">Everything for the big day, in one app you create.</p>
+          <div className="build-example-rows">
+            <p><strong>Guest list</strong><span>128 guests · 86 confirmed</span></p>
+            <p><strong>Venue &amp; catering</strong><span>✓ Booked</span></p>
+            <p><strong>Seating plan</strong><span>9 of 14 tables done</span></p>
+          </div>
+          <p className="build-budget-label">Wedding budget</p>
+          <div className="build-budget" aria-hidden="true"><span /></div>
+          <p className="build-ai-note"><strong>✦ AI suggestion:</strong> 12 guests haven&apos;t replied yet. Here&apos;s a polite reminder message you can copy and send.</p>
+        </article>
+      </div>
+      <p className="build-foot">No app store downloads. <em>All your apps in one place</em> — describe your idea, AI helps you create it.</p>
+    </section>
+  );
+}
+
