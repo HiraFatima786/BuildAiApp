@@ -169,10 +169,17 @@ export function GuidesSection() {
               <img key={`${guide}-${run}`} src={`/guides/${guide}.webp`} alt={`Build Your Own Free ${name} with AI — guide cover`} className="on" loading="eager" />
             </div>
           </div>
-          <div className="laptop-base"><span/></div>
+          <div className="macbook-deck" aria-hidden="true">
+            <span className="macbook-speaker left" />
+            <span className="macbook-speaker right" />
+            <div className="macbook-keyboard">
+              {Array.from({ length: 70 }, (_, i) => <i key={i} />)}
+            </div>
+            <span className="macbook-trackpad" />
+          </div>
         </div>
       </div>
-      <p className="guide-name" key={name}>{name} guide · 12 pages</p>
+      <p className="guide-name" key={name}>{name} guide</p>
       <div className="guide-dots" role="tablist" aria-label="Guides">
         {GUIDES.map(([g,n],i) => (
           <button key={g} role="tab" aria-selected={i===idx} aria-label={n} className={i===idx?"on":""} onClick={() => pick(i)} />
