@@ -148,7 +148,7 @@ export function GuidesSection() {
     const t = setTimeout(() => {
       setIdx(v => (v + 1) % GUIDES.length);
       setRun(v => v + 1);
-    }, 3400);
+    }, 2650);
     return () => clearTimeout(t);
   }, [idx, run]);
   useEffect(() => {

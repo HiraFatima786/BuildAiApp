@@ -806,21 +806,19 @@ footer{padding-bottom:3.5rem}
 
 /* ===== Inside the Guides — scroll to the Buy now to reveal button =====
    Each guide scrolls until the "Buy now to reveal" button is clearly
-   visible inside the laptop, holds there briefly, then changes to the
-   next guide. */
-.guides .guide-scroll img.on{animation:guide-button-scroll 3.4s linear forwards}
+   visible inside the laptop, then changes to the next guide at once,
+   with no hold at the bottom. */
+.guides .guide-scroll img.on{animation:guide-button-scroll 2.65s linear forwards}
 @keyframes guide-button-scroll{
-  0%{transform:translateY(0)}
-  78%{transform:translateY(-42%)}
-  100%{transform:translateY(-42%)}
+  from{transform:translateY(0)}
+  to{transform:translateY(-42%)}
 }
 @media(max-width:900px){
   .guides .guide-scroll img.on{animation-name:guide-button-scroll-mobile}
 }
 @keyframes guide-button-scroll-mobile{
-  0%{transform:translateY(0)}
-  78%{transform:translateY(-36%)}
-  100%{transform:translateY(-36%)}
+  from{transform:translateY(0)}
+  to{transform:translateY(-36%)}
 }
 @media(prefers-reduced-motion:reduce){
   .guides .guide-scroll img.on{animation:none}
