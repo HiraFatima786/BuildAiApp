@@ -722,3 +722,42 @@ footer{padding-bottom:3.5rem}
 @media(prefers-reduced-motion:reduce){
   .guides .guide-scroll img.on{animation:none}
 }
+
+/* ===== Inside the Guides — Layout 1 center stage + Tap to reveal =====
+   No PDF cards above. One big laptop center stage with a lime glow and
+   ring behind it. The guide page holds on its front text with a
+   "Tap to reveal" button over the blurred paragraph; tapping scrolls
+   the page down inside the laptop to the blurred screens and the
+   "Buy now to reveal" pill (screens stay blurred). On mobile the page
+   only scrolls to the half layout, then moves to the next guide. */
+.guides .laptop-stage{position:relative;max-width:min(1020px,94vw);margin:3.4rem auto 0}
+.guides .laptop-stage::before{content:"";position:absolute;left:50%;top:52%;width:124%;aspect-ratio:2.35/1;transform:translate(-50%,-50%) rotate(-3deg);border:1.5px solid rgba(163,230,53,.32);border-radius:50%;pointer-events:none}
+.guides .laptop-stage::after{content:"";position:absolute;left:50%;top:54%;width:92%;aspect-ratio:1.9/1;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(163,230,53,.20),rgba(163,230,53,.06) 55%,transparent 72%);filter:blur(10px);pointer-events:none}
+.guides .laptop{position:relative;z-index:1;width:100%;margin:0 auto}
+.guides .guide-scroll img{animation:guidefade .6s ease;transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
+.guides .guide-scroll img.on,.guides .laptop:hover .guide-scroll img.on{animation:guidefade .6s ease}
+@media(min-width:901px){.guides .guide-checks{flex-wrap:nowrap;max-width:none}}
+@keyframes guidefade{from{opacity:0}to{opacity:1}}
+.guides .guide-scroll.phase-front img{transform:translateY(0)}
+.guides .guide-scroll.phase-half img{transform:translateY(-27%)}
+.guides .guide-scroll.phase-revealed img{transform:translateY(-54.9%)}
+.tap-reveal{position:absolute;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:.55rem;background:var(--lime);color:#101603;border:0;border-radius:999px;padding:.95rem 2rem;font:inherit;font-size:1.12rem;font-weight:900;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 0 6px rgba(163,230,53,.22),0 0 42px rgba(163,230,53,.45);animation:tappulse 2.2s ease-in-out infinite;transition:transform .2s}
+.tap-reveal:hover{transform:translateX(-50%) scale(1.05)}
+.tap-reveal:active{transform:translateX(-50%) scale(.97)}
+@keyframes tappulse{0%,100%{box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 0 5px rgba(163,230,53,.22),0 0 34px rgba(163,230,53,.4)}50%{box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 0 10px rgba(163,230,53,.10),0 0 54px rgba(163,230,53,.55)}}
+.guides .guide-name{margin-top:3rem}
+.guides .guide-dots{margin-top:1.05rem}
+.guides .guide-checks{margin-top:2.4rem}
+@media(max-width:900px){
+  .guides .laptop-stage{width:100%;max-width:none;margin-top:2.6rem}
+  .guides .laptop-stage::before{width:112%;aspect-ratio:1.7/1}
+  .guides .guide-scroll.phase-half img{transform:translateY(-23%)}
+  .guides .guide-scroll.phase-revealed img{transform:translateY(-46%)}
+  .tap-reveal{bottom:6.5%;padding:.85rem 1.7rem;font-size:1.05rem}
+  .guides .guide-name{margin-top:2.5rem}
+  .guides .guide-checks{margin-top:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .guides .guide-scroll img{animation:none;transition:none}
+  .tap-reveal{animation:none}
+}

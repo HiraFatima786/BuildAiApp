@@ -130,42 +130,63 @@ export function LibrarySection() {
 }
 
 const GUIDES = [
+  ["ai-finance-tracker","AI Finance Tracker"],
+  ["ai-study-planner","AI Study Planner"],
   ["ai-habit-tracker","AI Habit Tracker"],
   ["ai-daily-planner","AI Daily Planner"],
-  ["social-media-post-manager","Social Media Post Manager"],
   ["ai-content-planner","AI Content Planner"],
-  ["ai-study-planner","AI Study Planner"],
-  ["ai-finance-tracker","AI Finance Tracker"],
+  ["social-media-post-manager","Social Media Post Manager"],
 ];
 
 export function GuidesSection() {
   const [paused, setPaused] = useState(false);
   const [idx, setIdx] = useState(0);
+  // phase: "front" (front text + Tap to reveal) -> "revealed" (desktop:
+  // scrolls to the blurred screens) or "half" (mobile: half layout, then
+  // straight to the next guide)
+  const [phase, setPhase] = useState("front");
+  const next = () => { setIdx(v => (v + 1) % GUIDES.length); setPhase("front"); };
   useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setIdx(v => (v + 1) % GUIDES.length), 6500);
-    return () => clearInterval(t);
-  }, [paused, idx]);
-  const [, name] = GUIDES[idx];
+    if (paused && phase === "front") return;
+    const ms = phase === "front" ? 6500 : phase === "revealed" ? 3400 : 1700;
+    const t = setTimeout(next, ms);
+    return () => clearTimeout(t);
+  }, [paused, idx, phase]);
+  useEffect(() => {
+    const img = new Image();
+    img.src = `/guides/${GUIDES[(idx + 1) % GUIDES.length][0]}.webp`;
+  }, [idx]);
+  const tap = () => {
+    if (phase !== "front") return;
+    setPhase(window.matchMedia("(max-width: 900px)").matches ? "half" : "revealed");
+  };
+  const pick = i => { setIdx(i); setPhase("front"); };
+  const [guide, name] = GUIDES[idx];
   return (
     <section className="section guides" id="guides">
       <p className="eyebrow">6 complete PDF + video guides</p>
       <h2>Inside the <em>Guides</em></h2>
       <p className="lead">Open a guide, <em>copy the prompt</em>, paste it — your AI app is ready <em>in minutes</em>. No coding, no guesswork.</p>
-      <p className="guide-name" key={name}>{name} guide · 12 pages</p>
-      <div className="laptop" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <div className="laptop-screen">
-          <div className="guide-scroll">
-            {GUIDES.map(([g,n],i) => (
-              <img key={g} src={`/guides/${g}.webp`} alt={i===idx?`Build Your Own Free ${n} with AI — guide cover`:""} className={i===idx?"on":""} loading={i===0?"eager":"lazy"} />
-            ))}
+      <div className="laptop-stage">
+        <div className="laptop" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <div className="laptop-screen">
+            <div className={`guide-scroll phase-${phase}`}>
+              <img key={guide} src={`/guides/${guide}.webp`} alt={`Build Your Own Free ${name} with AI — guide cover`} className="on" loading="eager" />
+              {phase === "front" && (
+                <button type="button" className="tap-reveal" onClick={tap} aria-label={`Tap to reveal the ${name} guide preview`}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+                  Tap to reveal
+                </button>
+              )}
+            </div>
           </div>
+          <div className="laptop-base"><span/></div>
         </div>
-        <div className="laptop-base"><span/></div>
       </div>
+      <p className="guide-name" key={name}>{name} guide · 12 pages</p>
       <div className="guide-dots" role="tablist" aria-label="Guides">
         {GUIDES.map(([g,n],i) => (
-          <button key={g} role="tab" aria-selected={i===idx} aria-label={n} className={i===idx?"on":""} onClick={() => setIdx(i)} />
+          <button key={g} role="tab" aria-selected={i===idx} aria-label={n} className={i===idx?"on":""} onClick={() => pick(i)} />
         ))}
       </div>
       <ul className="guide-checks">
