@@ -33,9 +33,8 @@ export default function Home() {
           <li>Complete PDF Guides</li>
           <li>Complete Video Tutorials</li>
           <li>Learn Skill to Create Your Own</li>
-          <li>Free AI Apps</li>
-          <li>All at One Place</li>
-          <li>Professional AI Apps</li>
+          <li>All Apps at One Place</li>
+          <li>Professional AI Apps in Minutes</li>
         </ul>
         <div className="phones" role="img" aria-label="AI Study Planner, AI Finance Tracker and AI Habit Tracker phones">
           <Phone src="/action/study-1.webp" alt="" className="phone-left" />
