@@ -940,3 +940,11 @@ footer{padding-bottom:3.5rem}
   .guides .macbook-trackpad{border-radius:5px}
   .guides .guide-name{margin-top:2.3rem}
 }
+
+/* ===== Inside the Guides — mobile laptop screen height =====
+   Mobile used a tall 16/12.6 screen, which looked stretched.
+   Use a real MacBook-like 16/10 ratio on mobile only; desktop
+   keeps its existing 16/10.4 screen unchanged. */
+@media(max-width:900px){
+  .guides .laptop-screen>div{aspect-ratio:16/10}
+}
