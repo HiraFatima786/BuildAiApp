@@ -278,7 +278,32 @@ export function WhatYouCanBuildSection() {
 }
 
 
-const TESTIMONIAL_PLACEHOLDERS = [1, 2, 3, 4, 5];
+const TESTIMONIALS = [
+  {
+    quote: "I built an AI content app for my Instagram. It writes engaging posts for my niche and has made managing my page so much easier.",
+    name: "Laura Kore",
+    detail: "USA · AI Instagram Content App",
+    initials: "LK",
+  },
+  {
+    quote: "I created apps to help my kids prepare for their exams, and now I can easily track their progress. Thank you so much!",
+    name: "Olivia Jackson",
+    detail: "USA · AI Learning Apps for Kids",
+    initials: "OJ",
+  },
+  {
+    quote: "I made my own gym tracker and meal planner. I log everything in one place, and AI helps plan my meals.",
+    name: "Anon Chales",
+    detail: "New Zealand · AI Gym Tracker & Meal Planner",
+    initials: "AC",
+  },
+  {
+    quote: "I've created almost 10 apps with this, and they really help me stay organised and productive.",
+    name: "Waon Jack",
+    detail: "UK · Multiple AI Apps",
+    initials: "WJ",
+  },
+];
 
 export function TestimonialsSection() {
   const [active, setActive] = useState(0);
@@ -287,7 +312,7 @@ export function TestimonialsSection() {
     const el = sliderRef.current;
     if (!el || !el.firstElementChild) return;
     const step = el.firstElementChild.getBoundingClientRect().width + 14;
-    setActive(Math.max(0, Math.min(TESTIMONIAL_PLACEHOLDERS.length - 1, Math.round(el.scrollLeft / step))));
+    setActive(Math.max(0, Math.min(TESTIMONIALS.length - 1, Math.round(el.scrollLeft / step))));
   };
   return (
     <section className="section testimonials" id="testimonials">
@@ -295,22 +320,20 @@ export function TestimonialsSection() {
       <h2>Real People. <em>Real Apps.</em></h2>
       <p className="lead">Real words from real people who learned the skill and created their own AI apps.</p>
       <div className="testimonial-grid" ref={sliderRef} onScroll={onScroll} aria-label="Testimonials">
-        {TESTIMONIAL_PLACEHOLDERS.map(item => (
-          <article className="testimonial-card" key={item} aria-label={`Real testimonial placeholder ${item}`}>
-            <p className="testimonial-badge">Real testimonial here</p>
+        {TESTIMONIALS.map(item => (
+          <article className="testimonial-card" key={item.name} aria-label={`Testimonial from ${item.name}`}>
             <p className="testimonial-stars" aria-hidden="true">★★★★★</p>
-            <blockquote>“Their own words will go here — what they created, and how it felt to make their first AI app.”</blockquote>
+            <blockquote>“{item.quote}”</blockquote>
             <div className="testimonial-person">
-              <span className="testimonial-avatar" aria-hidden="true">?</span>
-              <p><strong>Name here</strong><span>App they created here</span></p>
-              <span className="testimonial-app">AI App</span>
+              <span className="testimonial-avatar" aria-hidden="true">{item.initials}</span>
+              <p><strong>{item.name}</strong><span>{item.detail}</span></p>
             </div>
           </article>
         ))}
       </div>
       <div className="testimonial-slider-ui" aria-hidden="true">
         <div className="testimonial-dots">
-          {TESTIMONIAL_PLACEHOLDERS.map((item, i) => <span key={item} className={i === active ? "on" : ""} />)}
+          {TESTIMONIALS.map((item, i) => <span key={item.name} className={i === active ? "on" : ""} />)}
         </div>
         <p>Swipe to see more <span>→</span></p>
       </div>
