@@ -619,13 +619,13 @@ footer{padding-bottom:3.5rem}
   }
 }
 
-/* ===== hero ticks balance (AI Apps tick removed, 4 ticks left) =====
-   Desktop: 2+2 rows centered. Mobile: 2 / 1 / 1 centered pyramid. */
+/* ===== hero ticks balance (6 ticks, subtext removed) =====
+   Desktop: 3+3 rows centered. Mobile: 2 / 1 / 2 / 1 centered. */
 @media(min-width:641px){
-  .hero-ticks{max-width:46rem}
+  .hero-ticks{max-width:56rem}
 }
 @media(max-width:640px){
-  .hero-ticks li:nth-child(3){grid-column:1/-1;justify-self:center;width:min(100%,12rem)}
+  .hero-ticks li:nth-child(3){grid-column:1/-1;justify-self:center;width:min(100%,19rem)}
 }
 
 /* ===== Inside the Guides — selling upgrade =====

@@ -29,14 +29,13 @@ export default function Home() {
         <div className="glow glow-lime" /><div className="glow glow-purple" /><div className="glow glow-cyan" />
         <p className="pill">✦ Beginner friendly, no coding</p>
         <h1>Build Your Own{" "}<br />Free AI Apps in{" "}<br /><em>3 Simple Steps</em></h1>
-        <p className="subtext">
-          Learn with video lessons, PDF guides and ready-made prompts.
-        </p>
         <ul className="hero-ticks" aria-label="What you get">
-          <li>Complete Video Guide</li>
           <li>Complete PDF Guides</li>
-          <li>Ready-Made Prompts</li>
-          <li>Create Your Own Apps From Scratch</li>
+          <li>Complete Video Tutorials</li>
+          <li>Learn Skill to Create Your Own</li>
+          <li>Free AI Apps</li>
+          <li>All at One Place</li>
+          <li>Professional AI Apps</li>
         </ul>
         <div className="phones" role="img" aria-label="AI Study Planner, AI Finance Tracker and AI Habit Tracker phones">
           <Phone src="/action/study-1.webp" alt="" className="phone-left" />
