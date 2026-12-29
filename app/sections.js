@@ -244,7 +244,7 @@ export function WhatYouCanBuildSection() {
         <div className="build-copy">
           <p className="eyebrow build-eyebrow">Imagine it. Build it.</p>
           <h2>One Skill.<br /><em>Endless Apps.</em></h2>
-          <p className="build-lead">Learn how it works once, then create apps for <strong>any idea</strong> — like an AI wedding planner with your full guest list, RSVPs, seating and budget in <strong>one place</strong>.</p>
+          <p className="build-lead">Learn how it works once, then create apps — like an AI wedding planner with your full guest list, RSVPs, seating and budget in <strong>one place</strong>.</p>
           <div className="build-ideas" ref={sliderRef} onScroll={onScroll} aria-label="More AI app ideas">
             {BUILD_IDEAS.map(([icon, name, line]) => (
               <article className="build-idea" key={name}>
@@ -272,7 +272,7 @@ export function WhatYouCanBuildSection() {
           <p className="build-ai-note"><strong>✦ AI suggestion:</strong> 12 guests haven&apos;t replied yet. Here&apos;s a polite reminder message you can copy and send.</p>
         </article>
       </div>
-      <p className="build-foot">No app store downloads. <em>All your apps in one place</em> — describe your idea, AI helps you create it.</p>
+      <p className="build-foot">No app store downloads. <em>All your apps in one place.</em></p>
     </section>
   );
 }
