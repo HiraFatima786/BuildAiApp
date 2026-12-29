@@ -202,13 +202,12 @@ export function PricingSection() {
       <h2>Learn the Skill. Create <em>Unlimited AI Integrated Professional Apps.</em> Get Your Complete Bundle Today.</h2>
       <p className="lead">Video tutorials, PDF guides and ready-made prompts that teach you to create your own AI apps — no coding, no design skills.</p>
       <div className="pricing-card">
-        <p className="pricing-badge">Launch price — Save $70</p>
+        <p className="pricing-badge">Launch price — Save $20</p>
         <div className="pricing-offer">
           <p className="pricing-price">
-            <s>$99</s>
             <s>$49</s>
             <strong>$29</strong>
-            <span>Save $70 at launch</span>
+            <span>Save $20 at launch</span>
           </p>
           <p className="pricing-payment">One-time payment · No monthly fee</p>
           <button type="button" className="pricing-button">Get Instant Access <span aria-hidden="true">→</span></button>
