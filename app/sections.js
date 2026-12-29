@@ -39,8 +39,8 @@ export function ActionSection() {
   return (
     <section className="section action" id="apps" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <p className="eyebrow">See them in action</p>
-      <h2>I created these AI apps <em>for free, in minutes.</em><br /><em>You can too.</em></h2>
-      <p className="lead">No coding. Just <em>simple steps</em>, ready in a few minutes, and yours to <em>use forever</em>.</p>
+      <h2>These are the exact <em>AI apps</em> you&rsquo;ll learn to create</h2>
+      <p className="lead">No coding. Just follow <em>simple steps</em>.<br />Build them in minutes and <em>use them forever</em>.</p>
       <div className="action-tabs" role="tablist" aria-label="Apps">
         {APPS.map((a,i) => <button key={a.id} role="tab" aria-selected={i===appIdx} className={i===appIdx?"on":""} onClick={() => pick(i)} style={{"--accent":a.color}}>{a.short}</button>)}
       </div>
