@@ -27,15 +27,10 @@ export default function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="glow glow-lime" /><div className="glow glow-purple" /><div className="glow glow-cyan" />
-        <p className="pill">✦ FREE with AI</p>
-        <h1>Build Your Own{" "}<br />AI Apps in{" "}<br /><em>3 Simple Steps</em></h1>
-        <p className="subtext subtext-desktop">
-          I built these AI apps <strong className="lime">without any coding</strong> or downloading
-          external apps. All apps in a <strong className="lime">single place</strong>.
-        </p>
-        <p className="subtext subtext-mobile">
-          I built these AI apps with <strong className="lime">no coding</strong> and no external
-          apps. All in <strong className="lime">one place</strong>.
+        <p className="pill">✦ Beginner friendly, no coding</p>
+        <h1>Build Your Own{" "}<br />Free AI Apps in{" "}<br /><em>3 Simple Steps</em></h1>
+        <p className="subtext">
+          Learn with video lessons, PDF guides and ready-made prompts.
         </p>
         <ul className="hero-ticks" aria-label="What you get">
           <li>AI Apps</li>
