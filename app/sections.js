@@ -23,10 +23,8 @@ function useCycle(count, ms, paused) {
 export function ActionSection() {
   const [appIdx, setAppIdx] = useState(0);
   const [screen, setScreen] = useState(0);
-  const [paused, setPaused] = useState(false);
   const app = APPS[appIdx];
   useEffect(() => {
-    if (paused) return;
     const t = setInterval(() => {
       setScreen(s => {
         if (s >= 5) { setAppIdx(a => (a + 1) % APPS.length); return 0; }
@@ -34,10 +32,10 @@ export function ActionSection() {
       });
     }, 1600);
     return () => clearInterval(t);
-  }, [paused]);
+  }, []);
   const pick = i => { setAppIdx(i); setScreen(0); };
   return (
-    <section className="section action" id="apps" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="section action" id="apps">
       <p className="eyebrow">See them in action</p>
       <h2>These are the exact <em>AI apps</em> you&rsquo;ll learn to create</h2>
       <p className="lead">No coding. Just follow <em>simple steps</em>.<br />Build them in minutes and <em>use them forever</em>.</p>
