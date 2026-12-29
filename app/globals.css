@@ -585,28 +585,36 @@ footer{padding-bottom:3.5rem}
 }
 
 /* ===== desktop hero blur fix (>=641px) =====
-   Side phones (Study/Habit) looked blurry on desktop: rotateY +
-   perspective resamples the screen image, and the float animation
-   keeps it moving at sub-pixel offsets. Same fix as mobile: fan look
-   from rotateZ only, no 3D turn, no float on the side phones, so the
-   1080px screens stay crisp like the center Finance phone. */
+   Side phones (Study/Habit) still looked blurry on desktop: even the
+   rotateZ fan resamples the screen image and softens its small text.
+   So on desktop the side phones are now completely straight — no
+   rotation, no transform, no float, no opacity/dim/blur filter at
+   all. The fan look comes only from position: side phones slightly
+   smaller, raised a step, tucked behind the center phone with a
+   small overlap. The 1080px screens then render 1:1 crisp, exactly
+   like the center Finance phone. Mobile rules above are untouched. */
 @media(min-width:641px){
   .phones{perspective:none}
   .phones .phone-left,.phones .phone-right{
     width:min(300px,30vw);
+    margin-bottom:28px;
     animation:none;
-    backface-visibility:hidden;
+    transform:none;
+    opacity:1;
+    filter:none;
+  }
+  .phones .phone-left .phone-screen img,
+  .phones .phone-right .phone-screen img{
+    transform:none;
+    opacity:1;
+    filter:none;
   }
   .phones .phone-left{
-    margin-right:-1vw;
-    transform:rotateZ(-4deg);
-    transform-origin:82% 92%;
+    margin-right:-16px;
     box-shadow:-24px 44px 80px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset 1px 0 0 rgba(255,255,255,.14);
   }
   .phones .phone-right{
-    margin-left:-1vw;
-    transform:rotateZ(4deg);
-    transform-origin:18% 92%;
+    margin-left:-16px;
     box-shadow:24px 44px 80px rgba(0,0,0,.78),inset 0 0 0 2px #171918,inset -1px 0 0 rgba(255,255,255,.14);
   }
 }
