@@ -1461,3 +1461,69 @@ button,input,select,textarea{font-family:inherit}
   .how-step p{font-size:1rem;margin-top:.35rem}
   .how-closing{border-radius:1.4rem;padding:1rem 1.25rem;margin-top:2rem;font-size:1.05rem}
 }
+
+/* FAQ countries button + popup */
+.faq-countries-button{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin:0 1.55rem 1.45rem;padding:.72rem 1.15rem;
+  border:1px solid rgba(163,230,53,.65);border-radius:999px;
+  background:rgba(163,230,53,.14);color:var(--lime);
+  font:inherit;font-size:.98rem;font-weight:800;cursor:pointer;
+  transition:background .2s,color .2s,transform .2s;
+}
+.faq-countries-button:hover{background:var(--lime);color:#101603}
+.faq-countries-button:focus-visible,.countries-close:focus-visible,.countries-search:focus-visible{
+  outline:2px solid var(--lime);outline-offset:2px;
+}
+.countries-overlay{
+  position:fixed;inset:0;z-index:1000;
+  display:grid;place-items:center;padding:1rem;
+  background:rgba(3,5,4,.78);backdrop-filter:blur(6px);
+}
+.countries-modal{
+  width:min(100%,34rem);max-height:min(88dvh,44rem);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(160deg,#161b17,#0a0d0b 58%);
+  border:1px solid rgba(163,230,53,.5);border-radius:1.4rem;
+  box-shadow:0 32px 90px rgba(0,0,0,.65),0 0 50px rgba(163,230,53,.1);
+  color:#f5f7f5;text-align:left;
+}
+.countries-modal-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  padding:1.4rem 1.4rem 1rem;
+}
+.countries-modal-head h3{margin:0;font-size:1.35rem;line-height:1.3}
+.countries-modal-head p{margin:.45rem 0 0;color:var(--muted);font-size:.98rem;line-height:1.5}
+.countries-close{
+  flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);
+  color:#fff;font-size:1.45rem;line-height:1;cursor:pointer;
+}
+.countries-close:hover{background:var(--lime);color:#101603}
+.countries-search{
+  margin:0 1.4rem 1rem;padding:.85rem 1rem;border-radius:.9rem;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);
+  color:#fff;font:inherit;font-size:1rem;min-width:0;
+}
+.countries-search::placeholder{color:#9aa79e}
+.countries-list{
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:0 1.4rem 1.4rem;min-height:0;
+  scrollbar-width:thin;scrollbar-color:rgba(163,230,53,.65) transparent;
+}
+.countries-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.countries-list li{
+  padding:.72rem .95rem;border-radius:.8rem;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  font-weight:700;font-size:1rem;line-height:1.4;overflow-wrap:anywhere;
+}
+.countries-empty{color:var(--muted);margin:0;padding:.5rem 0 1rem}
+@media(max-width:900px){
+  .faq-countries-button{margin:0 1.3rem 1.35rem}
+  .countries-overlay{padding:.8rem;align-items:end}
+  .countries-modal{width:100%;max-height:88dvh;border-radius:1.25rem}
+  .countries-modal-head{padding:1.2rem 1.15rem .9rem}
+  .countries-modal-head h3{font-size:1.2rem}
+  .countries-search{margin:0 1.15rem .9rem}
+  .countries-list{padding:0 1.15rem 1.2rem}
+}

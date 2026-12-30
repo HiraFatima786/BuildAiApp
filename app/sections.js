@@ -384,6 +384,11 @@ const FAQS = [
     "Yes. Early buyers get guides for all future AI apps included. Later, each new guide will be sold separately.",
   ],
   [
+    "Do I need an account? Which countries does it work in?",
+    "Yes, you need a free AI account, and the full setup is explained step by step inside the guide and video tutorials. Please check your country is on the allowed list before buying.",
+    "countries",
+  ],
+  [
     "Can I build AI apps for free?",
     "Yes, you can build AI apps for free. You only pay once to learn the skill.",
   ],
@@ -421,8 +426,40 @@ const FAQS = [
   ],
 ];
 
+const ALLOWED_COUNTRIES = [
+  "Australia", "Austria", "Bahrain", "Belgium", "Brazil", "Bulgaria",
+  "Canada", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia",
+  "Finland", "France", "Germany", "Greece", "Hong Kong", "Hungary",
+  "Iceland", "India (iPhone app and WhatsApp)", "Ireland", "Israel",
+  "Italy", "Japan", "Kuwait", "Latvia", "Liechtenstein", "Lithuania",
+  "Luxembourg", "Malta", "Mexico", "Netherlands", "New Zealand",
+  "Norway", "Oman", "Poland", "Portugal", "Qatar", "Romania",
+  "Saudi Arabia", "Singapore", "Slovakia", "Slovenia", "South Korea",
+  "Spain", "Sweden", "Switzerland", "Taiwan", "United Arab Emirates",
+  "United Kingdom", "United States",
+];
+
 export function FaqSection() {
-  const columns = [FAQS.slice(0, 5), FAQS.slice(5)];
+  const columns = [FAQS.slice(0, 6), FAQS.slice(6)];
+  const [countriesOpen, setCountriesOpen] = useState(false);
+  const [countryQuery, setCountryQuery] = useState("");
+  const visibleCountries = ALLOWED_COUNTRIES.filter((country) =>
+    country.toLowerCase().includes(countryQuery.trim().toLowerCase())
+  );
+
+  useEffect(() => {
+    if (!countriesOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setCountriesOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [countriesOpen]);
 
   return (
     <section className="section faq" id="faq">
@@ -432,18 +469,76 @@ export function FaqSection() {
       <div className="faq-columns">
         {columns.map((column, columnIndex) => (
           <div className="faq-column" key={columnIndex}>
-            {column.map(([question, answer], index) => (
+            {column.map(([question, answer, extra], index) => (
               <details className="faq-item" key={question} open={columnIndex === 0 && index === 0}>
                 <summary>
                   <span>{question}</span>
                   <i aria-hidden="true" />
                 </summary>
                 <p>{answer}</p>
+                {extra === "countries" && (
+                  <button
+                    type="button"
+                    className="faq-countries-button"
+                    onClick={() => setCountriesOpen(true)}
+                  >
+                    See list of countries allowed
+                  </button>
+                )}
               </details>
             ))}
           </div>
         ))}
       </div>
+      {countriesOpen && (
+        <div
+          className="countries-overlay"
+          role="presentation"
+          onClick={() => setCountriesOpen(false)}
+        >
+          <div
+            className="countries-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Countries where the free AI account is available"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="countries-modal-head">
+              <div>
+                <h3>Countries where the free AI account is available</h3>
+                <p>Scroll to see every country, or search for yours.</p>
+              </div>
+              <button
+                type="button"
+                className="countries-close"
+                aria-label="Close countries list"
+                onClick={() => setCountriesOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <input
+              className="countries-search"
+              type="search"
+              placeholder="Search your country"
+              aria-label="Search your country"
+              value={countryQuery}
+              onChange={(event) => setCountryQuery(event.target.value)}
+            />
+            <div className="countries-list" tabIndex="0">
+              {visibleCountries.length > 0 ? (
+                <ul>
+                  {visibleCountries.map((country) => (
+                    <li key={country}>{country}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="countries-empty">No country matches your search.</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
