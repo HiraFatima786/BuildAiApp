@@ -20,6 +20,38 @@ function useCycle(count, ms, paused) {
   return [i, setI];
 }
 
+const HOW_STEPS = [
+  { n: "1", title: "1. Click Create", text: "Click Create to Start Your AI App",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 9-7.5 1L9 20z"/><path d="M3 8h2M5 4l1.5 1.5M10 3v2"/></svg> },
+  { n: "2", title: "2. Follow the Guide", text: "Follow the simple steps described in the video tutorials and PDF guides.",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-1.8-1.4-4-2-8-2v14c4 0 6.2.6 8 2 1.8-1.4 4-2 8-2V4c-4 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg> },
+  { n: "3", title: "3. Your Professional AI App Is Ready", text: "Use it forever — all your AI apps in one place.",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg> },
+];
+
+export function HowItWorksSection() {
+  return (
+    <section className="section how" id="how-it-works">
+      <p className="eyebrow">HOW IT WORKS</p>
+      <h2>3 Steps to Create These <em>Free Professional AI Apps in Minutes</em></h2>
+      <p className="how-sub">Beginner friendly. Beautiful-looking AI apps. No coding, no design skills.</p>
+      <div className="how-steps">
+        {HOW_STEPS.map(s => (
+          <article className="how-step" key={s.n}>
+            <div className="how-num" aria-hidden="true">{s.n}</div>
+            <div className="how-icon">{s.icon}</div>
+            <div className="how-step-text">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="how-closing">No need to pay for app store apps. No downloads. Learn once, create your own AI apps for free.</p>
+    </section>
+  );
+}
+
 export function ActionSection() {
   const [appIdx, setAppIdx] = useState(0);
   const [screen, setScreen] = useState(0);

@@ -1433,3 +1433,31 @@ button,input,select,textarea{font-family:inherit}
   .footer-line{font-size:.98rem}
   .footer-links{gap:.55rem 1.25rem;font-size:.95rem}
 }
+
+/* how it works — 3 steps connected timeline (Layout 2) */
+.how{max-width:82rem;padding-left:clamp(1.25rem,4vw,4rem);padding-right:clamp(1.25rem,4vw,4rem)}
+.how h2{font-size:clamp(2rem,4.6vw,3.35rem);max-width:58rem;margin-left:auto;margin-right:auto}
+.how-sub{color:#d7ddd8;font-size:clamp(1.08rem,2vw,1.3rem);font-weight:600;margin:1.2rem auto 0}
+.how-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem;margin-top:3.8rem;position:relative}
+.how-steps::before{content:"";position:absolute;left:16.6%;right:16.6%;top:2.1rem;height:3px;border-radius:99px;background:linear-gradient(90deg,rgba(163,230,53,.15),var(--lime),rgba(163,230,53,.15))}
+.how-step{position:relative;text-align:center;padding:0 .8rem}
+.how-num{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--lime);color:#101603;font-weight:900;font-size:1.8rem;box-shadow:0 10px 34px rgba(163,230,53,.35);margin:0 auto 1.4rem;position:relative;z-index:1;border:6px solid var(--bg)}
+.how-icon{width:2.3rem;height:2.3rem;margin:0 auto .9rem;color:var(--lime)}
+.how-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.how-step h3{font-size:1.45rem;font-weight:900;line-height:1.25}
+.how-step p{color:var(--muted);font-size:1.08rem;font-weight:600;line-height:1.5;margin-top:.55rem}
+.how-closing{display:inline-block;margin-top:3.2rem;border:1.5px solid rgba(163,230,53,.55);background:rgba(163,230,53,.08);box-shadow:0 0 55px rgba(163,230,53,.14);border-radius:999px;padding:1.05rem 2.2rem;max-width:64rem;font-size:1.22rem;font-weight:800;line-height:1.5}
+@media(max-width:640px){
+  .how{padding-left:1.35rem;padding-right:1.35rem}
+  .how h2{font-size:1.95rem;line-height:1.16}
+  .how-sub{font-size:1.08rem;margin-top:.9rem}
+  .how-steps{display:block;margin-top:2.4rem;text-align:left}
+  .how-steps::before{left:1.72rem;right:auto;top:1.8rem;bottom:4.6rem;width:3px;height:auto;background:linear-gradient(180deg,rgba(163,230,53,.15),var(--lime),rgba(163,230,53,.15))}
+  .how-step{display:flex;gap:1.15rem;align-items:flex-start;text-align:left;padding:0 0 1.7rem}
+  .how-step:last-child{padding-bottom:0}
+  .how-num{flex:0 0 auto;width:3.55rem;height:3.55rem;font-size:1.5rem;margin:0;border-width:5px}
+  .how-icon{display:none}
+  .how-step h3{font-size:1.28rem}
+  .how-step p{font-size:1rem;margin-top:.35rem}
+  .how-closing{border-radius:1.4rem;padding:1rem 1.25rem;margin-top:2rem;font-size:1.05rem}
+}
