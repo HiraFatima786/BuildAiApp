@@ -11,7 +11,7 @@ const nunito = Nunito({
 const SITE_URL = "https://aipoweredapps.live";
 const TITLE = "Build Your Own AI Apps Without Coding | AI Powered Apps";
 const DESCRIPTION =
-  "Learn to build professional AI apps with video tutorials, PDF guides and ready-made prompts for 6 AI apps. No coding, beginner friendly. $29 launch price.";
+  "Learn to build free professional AI apps with video tutorials, PDF guides and ready-made prompts for 6 AI apps. No coding, beginner friendly. $29 launch price.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
