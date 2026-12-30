@@ -424,6 +424,10 @@ const FAQS = [
     "Can I build my own ideas?",
     "Yes, learn the skill and create your own AI apps.",
   ],
+  [
+    "What is your refund policy?",
+    "This is a digital product with instant access. Once purchased and downloaded, all sales are final and no refunds are given. Please check the FAQ and the list of allowed countries carefully before buying.",
+  ],
 ];
 
 const ALLOWED_COUNTRIES = [
