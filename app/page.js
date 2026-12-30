@@ -8,7 +8,7 @@ function Phone({ src, alt, className = "" }) {
       <span className="phone-btn btn-c" />
       <div className="phone-screen">
         <span className="island" />
-        <img src={src} alt={alt} loading="lazy" />
+        <img src={src} alt={alt} loading="eager" decoding="async" />
       </div>
     </div>
   );
@@ -39,10 +39,10 @@ export default function Home() {
           <li>All Apps at One Place</li>
           <li>Professional AI Apps in Minutes</li>
         </ul>
-        <div className="phones" role="img" aria-label="AI Study Planner, AI Finance Tracker and AI Habit Tracker phones">
-          <Phone src="/action/study-1.webp" alt="" className="phone-left" />
-          <Phone src="/action/finance-1.webp" alt="" className="phone-center" />
-          <Phone src="/action/habit-1.webp" alt="" className="phone-right" />
+        <div className="phones">
+          <Phone src="/action/study-1.webp" alt="AI Study Planner app screen" className="phone-left" />
+          <Phone src="/action/finance-1.webp" alt="AI Finance Tracker app screen" className="phone-center" />
+          <Phone src="/action/habit-1.webp" alt="AI Habit Tracker app screen" className="phone-right" />
         </div>
       </section>
 
@@ -64,6 +64,7 @@ export default function Home() {
           <a href="#guides">Guides</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
+          
         </nav>
         <p className="footer-fine">© 2026 AI Powered Apps. Made with care.</p>
       </footer>

@@ -88,7 +88,7 @@ export function ActionSection() {
             <div className="phone-screen">
               <span className="island"/>
               {app.features.map((f,i) => (
-                <img key={app.id+i} src={`/action/${app.id}-${i+1}.webp`} alt={i===screen?`${app.name} — ${f}`:""} className={i===screen?"show":""} loading={i===0?"eager":"lazy"} />
+                <img key={app.id+i} src={`/action/${app.id}-${i+1}.webp`} alt={i===screen?`${app.name} — ${f}`:""} className={i===screen?"show":""} loading={i===0?"eager":"lazy"} decoding="async" />
               ))}
             </div>
           </div>
@@ -125,7 +125,7 @@ export function LibrarySection() {
       <p className="lead">No downloads, no separate subscriptions. Everything you build lives in one place, and new apps keep coming.</p>
       <div className="library-grid">
         <div className="library-phones">
-          <div className="phone lib-finance"><div className="phone-screen"><span className="island"/><img src="/action/finance-1.webp" alt="AI Finance Tracker" loading="lazy"/></div></div>
+          <div className="phone lib-finance"><div className="phone-screen"><span className="island"/><img src="/action/finance-1.webp" alt="AI Finance Tracker" loading="lazy" decoding="async"/></div></div>
           <div className="phone lib-main">
             <span className="phone-btn btn-a"/><span className="phone-btn btn-b"/>
             <div className="phone-screen lib-screen">
@@ -133,7 +133,7 @@ export function LibrarySection() {
               <div className="lib-head"><strong>My Library</strong><span>6 apps ready to build today</span></div>
               {APPS.map(a => (
                 <div className="lib-row" key={a.id}>
-                  <img src={`/action/${a.id}-1.webp`} alt="" loading="lazy"/>
+                  <img src={`/action/${a.id}-1.webp`} alt={`${a.name} app screen`} loading="lazy" decoding="async"/>
                   <div><strong>{a.name}</strong><span>{a.heading}</span></div>
                   <i style={{background:a.color}}>›</i>
                 </div>
@@ -232,12 +232,10 @@ export function PricingSection() {
       <h2>Learn the Skill. Create <em>Unlimited AI Integrated Professional Apps.</em> Get Your Complete Bundle Today.</h2>
       <p className="lead">Video tutorials, PDF guides and ready-made prompts that teach you to create your own AI apps — no coding, no design skills.</p>
       <div className="pricing-card">
-        <p className="pricing-badge">Launch price — Save $20</p>
+        <p className="pricing-badge">Launch price</p>
         <div className="pricing-offer">
           <p className="pricing-price">
-            <s>$49</s>
             <strong>$29</strong>
-            <span>Save $20 at launch</span>
           </p>
           <p className="pricing-payment">One-time payment · No monthly fee</p>
           <button type="button" className="pricing-button">Get Instant Access <span aria-hidden="true">→</span></button>
