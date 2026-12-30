@@ -389,40 +389,28 @@ const FAQS = [
     "countries",
   ],
   [
-    "Can I build AI apps for free?",
-    "Yes, you can build AI apps for free. You only pay once to learn the skill.",
-  ],
-  [
-    "Will all my apps be in one place?",
-    "Yes, all your apps live in one library. No separate downloads.",
-  ],
-  [
-    "Can I integrate AI in my apps for free?",
-    "Yes, AI is integrated in every app for free.",
+    "What will I get?",
+    "Complete PDF guides and video tutorials for every app, with ready-made prompts, so you learn the skill to create your own AI apps.",
   ],
   [
     "Do I need coding experience?",
-    "No, it is beginner friendly with simple steps.",
+    "No. It is beginner friendly, with simple steps described in the video tutorials and PDF guides. No coding, no design skills.",
   ],
   [
-    "What will I get?",
-    "PDF guides, video tutorials and ready-made prompts to learn the skill.",
+    "Can I build AI apps for free?",
+    "Yes. The apps you create are free to build and use, with AI integrated in every app. You only pay once to learn the skill.",
   ],
   [
     "How long does it take to build an app?",
-    "Your app is ready in a few minutes.",
+    "Your professional AI app is ready in a few minutes by following the guide.",
   ],
   [
-    "Do I need an AI account?",
-    "Yes, a free AI account. The guide shows you how to get started.",
-  ],
-  [
-    "Are the apps mine forever?",
-    "Yes, build once and use it forever. One-time payment, no monthly fees.",
+    "Will all my apps be in one place?",
+    "Yes, all your apps live in one library, no separate downloads. Build once and use them forever, with no monthly fees.",
   ],
   [
     "Can I build my own ideas?",
-    "Yes, learn the skill and create your own AI apps.",
+    "Yes. Learn the skill once and create your own AI apps for any idea, not only the apps in this bundle.",
   ],
   [
     "What is your refund policy?",
@@ -444,7 +432,7 @@ const ALLOWED_COUNTRIES = [
 ];
 
 export function FaqSection() {
-  const columns = [FAQS.slice(0, 6), FAQS.slice(6)];
+  const columns = [FAQS.slice(0, 5), FAQS.slice(5)];
   const [countriesOpen, setCountriesOpen] = useState(false);
   const [countryQuery, setCountryQuery] = useState("");
   const visibleCountries = ALLOWED_COUNTRIES.filter((country) =>
