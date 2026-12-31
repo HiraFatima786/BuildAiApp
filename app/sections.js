@@ -238,7 +238,7 @@ export function PricingSection() {
             <strong>$29</strong>
           </p>
           <p className="pricing-payment">One-time payment · No monthly fee</p>
-          <button type="button" className="pricing-button">Get Instant Access <span aria-hidden="true">→</span></button>
+          <a className="pricing-button" href="https://digimasterr.gumroad.com/l/rhhfmq">Get Instant Access <span aria-hidden="true">→</span></a>
           <p className="pricing-checkout">Instant access · Secure checkout</p>
         </div>
         <ul className="pricing-features">
