@@ -23,7 +23,7 @@ export default function StickyBar() {
   return (
     <div className={`sticky-bar${visible ? " is-visible" : ""}`} aria-hidden={!visible}>
       <div><strong>6 AI Apps · Full Guide</strong><span>Video + PDF + Prompts</span></div>
-      <a className="cta small" href="#pricing" tabIndex={visible ? 0 : -1}>Get the Guide</a>
+      <a className="cta small" href="https://digimasterr.gumroad.com/l/rhhfmq" tabIndex={visible ? 0 : -1}>Get the Guide</a>
     </div>
   );
 }
